@@ -35,7 +35,7 @@
       <a class="brand" href="#/" data-route-link="home" aria-label="Muntaha — home"><em>Muntaha</em></a>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="#/" data-route-link="home" data-mobile-only>Home</a>
-        <a href="#/work" data-route-link="work">Work</a>
+        <a href="#/works" data-route-link="work">Works</a>
         <a href="#/diary" data-route-link="diary">Studio Diary</a>
         <a href="#/contact" data-route-link="contact">Contact</a>
       </nav>
@@ -53,7 +53,7 @@
                 <h2 class="hero-caption-title" id="home-title" data-hero-title>—</h2>
                 <span data-hero-meta>—</span>
               </div>
-              <a class="hero-caption-cta" href="#/work" data-hero-cta>View artwork →</a>
+              <a class="hero-caption-cta" href="#/works/all" data-hero-cta>View artwork →</a>
             </figcaption>
           </figure>
 
@@ -83,9 +83,9 @@
               <h2 id="browse-title">Browse the studio.</h2>
             </div>
             <div class="browse-grid browse-grid-two">
-              <a class="browse-card" href="#/work">
+              <a class="browse-card" href="#/works">
                 <span class="num">01</span>
-                <strong>Work</strong>
+                <strong>Works</strong>
                 <span class="tag">Paintings · photography · works on paper · design</span>
               </a>
               <a class="browse-card" href="#/contact">
@@ -101,12 +101,68 @@
       <!-- =================== WORK =================== -->
       <section class="view" data-view="work" hidden aria-labelledby="work-title">
         <div class="shell">
-          <header class="page-heading">
-            <h1 id="work-title">Work</h1>
-            <p class="lede">Paintings, photography, works on paper, and design.</p>
-          </header>
-          <div class="filters" id="work-filters" aria-label="Filter artworks" hidden></div>
-          <div class="catalog" id="work-grid" aria-live="polite"></div>
+          <p class="works-notice" id="works-notice" role="status" hidden></p>
+          <section class="works-landing" data-works-landing aria-labelledby="work-title" hidden>
+            <header class="works-heading">
+              <h1 id="work-title">Works</h1>
+              <p class="lede">Explore the work by medium and discipline.</p>
+            </header>
+            <div class="works-landing-links">
+              <a class="works-all-link" href="#/works/all">View all works <span aria-hidden="true">→</span></a>
+              <p class="works-hint" data-works-hint>Hover or focus to preview · Select to enter</p>
+            </div>
+            <nav class="works-rail" aria-label="Browse works by category">
+              <a class="works-tile is-preview" href="#/works/paintings" data-category-slug="paintings" data-artwork-id="speakeasy">
+                <span class="works-tile-image" data-tile-image></span>
+                <span class="works-tile-meta"><span data-tile-count></span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
+                <span class="works-tile-title">Paintings</span>
+                <span class="works-tile-art-title" data-tile-art-title></span>
+              </a>
+              <a class="works-tile" href="#/works/photography" data-category-slug="photography" data-artwork-id="spark-my-heart">
+                <span class="works-tile-image" data-tile-image></span>
+                <span class="works-tile-meta"><span data-tile-count></span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
+                <span class="works-tile-title">Photography</span>
+                <span class="works-tile-art-title" data-tile-art-title></span>
+              </a>
+              <a class="works-tile is-empty" href="#/works/sculpture" data-category-slug="sculpture">
+                <span class="works-tile-image"><span class="works-empty-title">Forthcoming</span><span class="works-empty-caption">Three-dimensional works</span></span>
+                <span class="works-tile-meta"><span data-tile-count></span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
+                <span class="works-tile-title">Sculpture</span>
+                <span class="works-tile-art-title">Collection in preparation</span>
+              </a>
+              <a class="works-tile" href="#/works/design" data-category-slug="design" data-artwork-id="buldak-spicy-ramen">
+                <span class="works-tile-image" data-tile-image></span>
+                <span class="works-tile-meta"><span data-tile-count></span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
+                <span class="works-tile-title">Graphic Design &amp; Typography</span>
+                <span class="works-tile-art-title" data-tile-art-title></span>
+              </a>
+              <a class="works-tile" href="#/works/paper" data-category-slug="paper" data-artwork-id="untitled-gouache">
+                <span class="works-tile-image" data-tile-image></span>
+                <span class="works-tile-meta"><span data-tile-count></span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
+                <span class="works-tile-title">Works on Paper</span>
+                <span class="works-tile-art-title" data-tile-art-title></span>
+              </a>
+            </nav>
+          </section>
+          <section class="works-gallery" data-works-gallery hidden aria-labelledby="gallery-title">
+            <header class="page-heading works-gallery-heading">
+              <div><p class="eyebrow"><a href="#/works">Works</a></p><h1 id="gallery-title">All works</h1></div>
+              <p class="lede" data-gallery-count></p>
+            </header>
+            <nav class="category-nav" aria-label="Work categories">
+              <a href="#/works">Categories</a>
+              <a href="#/works/all" data-gallery-category="all">All works</a>
+              <a href="#/works/paintings" data-gallery-category="paintings">Paintings</a>
+              <a href="#/works/photography" data-gallery-category="photography">Photography</a>
+              <a href="#/works/sculpture" data-gallery-category="sculpture">Sculpture</a>
+              <a href="#/works/design" data-gallery-category="design">Graphic Design &amp; Typography</a>
+              <a href="#/works/paper" data-gallery-category="paper">Works on Paper</a>
+            </nav>
+            <div class="works-empty-gallery" data-empty-gallery hidden>
+              <h2>Works forthcoming</h2><p>No artwork published in this category yet.</p>
+            </div>
+            <div class="catalog" id="work-grid" aria-label="Artwork gallery"></div>
+          </section>
         </div>
       </section>
 
@@ -155,7 +211,7 @@
     <footer class="site-footer">
       <p>© <span id="year"></span> <span class="footer-mark">Muntaha Rahman</span></p>
       <p>
-        <a href="#/">Home</a> · <a href="#/work">Work</a> · <a href="#/diary">Diary</a> · <a href="#/contact">Contact</a>
+        <a href="#/">Home</a> · <a href="#/works">Works</a> · <a href="#/diary">Diary</a> · <a href="#/contact">Contact</a>
       </p>
     </footer>
 
