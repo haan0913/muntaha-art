@@ -1,4 +1,5 @@
-import { cp, mkdir, rm, stat } from "node:fs/promises";
+import { cp, mkdir, rm, stat, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -96,6 +97,23 @@ for (const entry of copyEntries) {
     await cp(src, path.join(out, entry), { recursive: true });
   }
 }
+
+// Fingerprint mutable code/style assets so a new HTML document never points
+// to an older immutable URL. Keep the stable copies for older HTML clients.
+const siteAssets = path.join(out, "assets", "site");
+await mkdir(siteAssets, { recursive: true });
+let index = await readFile(path.join(out, "index.html"), "utf8");
+for (const file of ["styles.css", "script.js"]) {
+  const bytes = await readFile(path.join(out, file));
+  const digest = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+  const ext = path.extname(file);
+  const name = `${path.basename(file, ext)}.${digest}${ext}`;
+  const marker = file === "styles.css" ? /href="styles\.css\?v=\d+"/ : /src="script\.js\?v=\d+"/;
+  if (!marker.test(index)) throw new Error(`Missing versioned reference to ${file}`);
+  index = index.replace(marker, `${file === "styles.css" ? "href" : "src"}="/assets/site/${name}"`);
+  await writeFile(path.join(siteAssets, name), bytes);
+}
+await writeFile(path.join(out, "index.html"), index);
 
 await mkdir(path.join(out, "assets", "artwork"), { recursive: true });
 for (const file of artworkAllowlist) {
