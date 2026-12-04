@@ -1317,7 +1317,8 @@ main { display: block; }
   .works-heading h1 { font-size: clamp(3.6rem, 9vw, 4.2rem); }
   .works-heading .lede { margin-top: 0.8rem; text-align: left; }
   .works-landing-links { padding-block: 1.25rem 1.05rem; }
-  .works-tile { padding-bottom: 1rem; }
+  .works-rail { flex-direction: column; gap: 1.35rem; }
+  .works-tile { flex: 0 0 auto; padding-bottom: 1rem; }
   .works-tile.is-preview { color: var(--ink); }
   .works-tile-image { height: clamp(290px, 85vw, 440px); }
   .works-tile-title { min-height: auto; font-size: 1.55rem; }
