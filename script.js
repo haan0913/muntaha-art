@@ -18,6 +18,7 @@ const state = {
   worksNotice: "",
   previewTimer: null,
   previewPointer: null,
+  previewTarget: null,
   lastRenderedUrl: "",
   initialRouteLoad: true,
 };
@@ -26,9 +27,9 @@ const ROUTES = new Set(["home", "work", "diary", "contact"]);
 const CATEGORIES = [
   { slug: "paintings", label: "Paintings", tags: ["painting"], coverId: "speakeasy" },
   { slug: "photography", label: "Photography", tags: ["photography"], coverId: "spark-my-heart" },
-  { slug: "sculpture", label: "Sculpture", tags: ["sculpture"] },
-  { slug: "design", label: "Graphic Design & Typography", tags: ["design", "typography"], coverId: "buldak-spicy-ramen" },
-  { slug: "paper", label: "Works on Paper", tags: ["paper"], coverId: "untitled-gouache" },
+  { slug: "sculpture", label: "Ceramics & Sculpture", tags: ["sculpture", "ceramics"] },
+  { slug: "design", label: "Graphic Design", tags: ["design", "typography", "graphic design"], coverId: "buldak-spicy-ramen" },
+  { slug: "paper", label: "Drawing & Gouache", tags: ["paper", "drawing", "gouache"], coverId: "untitled-gouache" },
 ];
 const CATEGORY_BY_SLUG = new Map(CATEGORIES.map((category) => [category.slug, category]));
 
@@ -375,9 +376,10 @@ function renderWorksLanding() {
     const cover = state.artworks.find((art) => art.id === category.coverId && artworks.some((item) => item.id === art.id)) || artworks[0];
     const countLabel = count ? `${String(CATEGORIES.indexOf(category) + 1).padStart(2, "0")} / ${count} ${count === 1 ? "work" : "works"}` : `${String(CATEGORIES.indexOf(category) + 1).padStart(2, "0")} / forthcoming`;
     tile.querySelector("[data-tile-count]").textContent = countLabel;
+    tile.classList.toggle("is-empty", count === 0);
     const title = tile.querySelector("[data-tile-art-title]");
-    if (title && !tile.classList.contains("is-empty")) title.textContent = cover?.title || "Collection in preparation";
-    if (cover && !tile.classList.contains("is-empty")) {
+    if (title) title.textContent = cover?.title || "Collection in preparation";
+    if (cover) {
       const image = tile.querySelector("[data-tile-image]");
       const candidates = artworks.filter((art) => art.imageMd || art.image);
       const preferred = candidates.findIndex((art) => art.id === cover.id);
@@ -393,7 +395,9 @@ function renderWorksLanding() {
       img.src = cover.imageMd || cover.image;
       image.replaceChildren(img);
       tile.setAttribute("aria-label", `${category.label}, ${count} ${count === 1 ? "work" : "works"}${cover ? `; preview ${cover.title}` : ""}`);
-    } else if (tile.classList.contains("is-empty")) {
+    } else {
+      const image = tile.querySelector("[data-tile-image]");
+      if (image) image.replaceChildren(Object.assign(document.createElement("span"), { className: "works-empty-title", textContent: "Forthcoming" }));
       tile.setAttribute("aria-label", `${category.label}, collection forthcoming`);
     }
   });
@@ -432,6 +436,7 @@ function setPreview(tile) {
 function cancelPreviewTimer() {
   if (state.previewTimer) clearTimeout(state.previewTimer);
   state.previewTimer = null;
+  state.previewTarget = null;
 }
 
 function setupWorksPreview() {
@@ -441,12 +446,16 @@ function setupWorksPreview() {
     if (event.pointerType !== "mouse" || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     state.previewPointer = { x: event.clientX, y: event.clientY };
     const tile = event.target.closest(".works-tile");
-    if (!tile || tile.classList.contains("is-preview")) return;
+    if (!tile || tile.classList.contains("is-preview")) { cancelPreviewTimer(); return; }
+    if (state.previewTarget === tile) return;
     cancelPreviewTimer();
     const target = tile;
-    const point = { ...state.previewPointer };
+    state.previewTarget = target;
     state.previewTimer = setTimeout(() => {
-      if (state.previewPointer?.x === point.x && state.previewPointer?.y === point.y && document.elementFromPoint(point.x, point.y)?.closest(".works-tile") === target) setPreview(target);
+      const point = state.previewPointer;
+      if (state.previewTarget === target && point && document.elementFromPoint(point.x, point.y)?.closest(".works-tile") === target) setPreview(target);
+      state.previewTimer = null;
+      state.previewTarget = null;
     }, 100);
   });
   rail.addEventListener("pointerleave", cancelPreviewTimer);

@@ -1194,7 +1194,7 @@ main { display: block; }
   text-decoration: none;
   border-bottom: 1px solid var(--line);
   padding-bottom: 1rem;
-  transition: flex-grow 350ms var(--ease), color 200ms var(--ease);
+  transition: flex-grow 300ms var(--ease), color 200ms var(--ease);
 }
 .works-tile.is-preview { --tile-grow: 2.35; color: var(--accent); }
 .works-tile-image {
