@@ -432,7 +432,7 @@
     },
     {
       "id": "ma005a-narrative-painting",
-      "title": "Narrative painting (provisional)",
+      "title": "01",
       "collection": "Paintings",
       "image": "assets/artwork/narrative-painting.jpg",
       "imageMd": "assets/artwork/narrative-painting-md.jpg",
@@ -452,7 +452,7 @@
     },
     {
       "id": "ma005a-chiaroscuro-still-life",
-      "title": "Chiaroscuro still life (provisional)",
+      "title": "02",
       "collection": "Paintings",
       "image": "assets/artwork/chiaroscuro-still-life.jpg",
       "imageMd": "assets/artwork/chiaroscuro-still-life-md.jpg",
@@ -472,7 +472,7 @@
     },
     {
       "id": "ma005a-photography-01",
-      "title": "Night-lit building (provisional)",
+      "title": "01",
       "collection": "Photography",
       "image": "assets/artwork/ma005a-photography-01.jpg",
       "imageMd": "assets/artwork/ma005a-photography-01-md.jpg",
@@ -492,7 +492,7 @@
     },
     {
       "id": "ma005a-photography-02",
-      "title": "Waterfowl (provisional)",
+      "title": "02",
       "collection": "Photography",
       "image": "assets/artwork/ma005a-photography-02.jpg",
       "imageMd": "assets/artwork/ma005a-photography-02-md.jpg",
@@ -512,7 +512,7 @@
     },
     {
       "id": "ma005a-sculpture-01",
-      "title": "Ceramic work 01 (provisional)",
+      "title": "01",
       "collection": "Ceramics & Sculpture",
       "image": "assets/artwork/ma005a-sculpture-01.jpg",
       "imageMd": "assets/artwork/ma005a-sculpture-01-md.jpg",
@@ -532,7 +532,7 @@
     },
     {
       "id": "ma005a-sculpture-02",
-      "title": "Ceramic work 02 (provisional)",
+      "title": "02",
       "collection": "Ceramics & Sculpture",
       "image": "assets/artwork/ma005a-sculpture-02.jpg",
       "imageMd": "assets/artwork/ma005a-sculpture-02-md.jpg",
@@ -552,7 +552,7 @@
     },
     {
       "id": "ma005a-sculpture-03",
-      "title": "Ceramic work 03 (provisional)",
+      "title": "03",
       "collection": "Ceramics & Sculpture",
       "image": "assets/artwork/ma005a-sculpture-03.jpg",
       "imageMd": "assets/artwork/ma005a-sculpture-03-md.jpg",
@@ -587,7 +587,7 @@
     },
     {
       "id": "ma005a-sculpture-06",
-      "title": "Ceramic work 06 (provisional)",
+      "title": "04",
       "collection": "Ceramics & Sculpture",
       "image": "assets/artwork/ma005a-sculpture-06.jpg",
       "imageMd": "assets/artwork/ma005a-sculpture-06-md.jpg",
@@ -607,7 +607,7 @@
     },
     {
       "id": "ma005a-sculpture-07",
-      "title": "Ceramic work 07 (provisional)",
+      "title": "05",
       "collection": "Ceramics & Sculpture",
       "image": "assets/artwork/ma005a-sculpture-07.jpg",
       "imageMd": "assets/artwork/ma005a-sculpture-07-md.jpg",
@@ -627,7 +627,7 @@
     },
     {
       "id": "ma005a-the-eleventh-hour-01",
-      "title": "The Eleventh Hour — 01 (provisional)",
+      "title": "The Eleventh Hour — 01",
       "collection": "Graphic Design",
       "image": "assets/artwork/the-eleventh-hour-01.jpg",
       "imageMd": "assets/artwork/the-eleventh-hour-01-md.jpg",
@@ -657,7 +657,7 @@
     },
     {
       "id": "ma005a-the-eleventh-hour-02",
-      "title": "The Eleventh Hour — 02 (provisional)",
+      "title": "The Eleventh Hour — 02",
       "collection": "Graphic Design",
       "image": "assets/artwork/the-eleventh-hour-02.jpg",
       "imageMd": "assets/artwork/the-eleventh-hour-02-md.jpg",
@@ -687,7 +687,7 @@
     },
     {
       "id": "ma005a-the-eleventh-hour-03",
-      "title": "The Eleventh Hour — 03 (provisional)",
+      "title": "The Eleventh Hour — 03",
       "collection": "Graphic Design",
       "image": "assets/artwork/the-eleventh-hour-03.jpg",
       "imageMd": "assets/artwork/the-eleventh-hour-03-md.jpg",
@@ -717,7 +717,7 @@
     },
     {
       "id": "ma005a-the-eleventh-hour-04",
-      "title": "The Eleventh Hour — 04 (provisional)",
+      "title": "The Eleventh Hour — 04",
       "collection": "Graphic Design",
       "image": "assets/artwork/the-eleventh-hour-04.jpg",
       "imageMd": "assets/artwork/the-eleventh-hour-04-md.jpg",
