@@ -27,7 +27,7 @@ const ROUTES = new Set(["home", "work", "diary", "contact"]);
 const CATEGORIES = [
   { slug: "paintings", label: "Paintings", tags: ["painting"], coverId: "speakeasy" },
   { slug: "photography", label: "Photography", tags: ["photography"], coverId: "spark-my-heart" },
-  { slug: "sculpture", label: "Ceramics & Sculpture", tags: ["sculpture", "ceramics"] },
+  { slug: "sculpture", label: "Ceramics & Sculpture", tags: ["sculpture", "ceramics"], coverId: "ma005a-sculpture-03" },
   { slug: "design", label: "Graphic Design", tags: ["design", "typography", "graphic design"], coverId: "buldak-spicy-ramen" },
   { slug: "paper", label: "Drawing & Gouache", tags: ["paper", "drawing", "gouache"], coverId: "untitled-gouache" },
 ];
@@ -475,13 +475,24 @@ function classifyCard(art) {
   return "";
 }
 
+function getArtworkSeries(art) {
+  if (art?.series?.id) return art.series;
+  // Preserve legacy Chārjon relationships without rewriting existing catalog records.
+  if (art?.id?.startsWith("charjon-")) {
+    return { id: "charjon", name: "Chārjon series", order: Number(art.id.replace("charjon-", "")), total: 4 };
+  }
+  return null;
+}
+
 function buildArtworkCard(art) {
   const ratio = art.aspectRatio || "4 / 5";
   const cls = classifyCard(art);
   const src = art.imageMd || art.image;
-  const seriesTag = art.id?.startsWith("charjon-")
-    ? `<span class="catalog-tag is-series">Series · 4 pieces</span>`
-    : "";
+  const series = getArtworkSeries(art);
+  const seriesTag = series ? `<span class="catalog-tag is-series">Series · ${escapeHtml(series.total || 0)} ${series.id === "charjon" ? "pieces" : "works"}</span>` : "";
+  const year = art.year ? `<span class="catalog-meta-year">${escapeHtml(art.year)}</span>` : "";
+  const details = [art.medium, art.dimensions].filter(Boolean).map(escapeHtml).join(" · ");
+  const detailLine = details ? `<span class="catalog-meta-sub">${details}</span>` : "";
   return `
     <button type="button" class="catalog-card ${cls}" data-art-id="${escapeHtml(art.id)}" aria-label="Open ${escapeHtml(art.title)} details">
       <div class="catalog-image-wrap" style="aspect-ratio: ${ratio};">
@@ -490,8 +501,8 @@ function buildArtworkCard(art) {
       </div>
       <div class="catalog-meta">
         <span class="catalog-meta-title">${escapeHtml(art.title)}</span>
-        <span class="catalog-meta-year">${escapeHtml(art.year)}</span>
-        <span class="catalog-meta-sub">${escapeHtml(art.medium)} · ${escapeHtml(art.dimensions)}</span>
+        ${year}
+        ${detailLine}
         ${seriesTag}
         ${(art.products || []).length ? '<span class="catalog-tag is-prints">Prints — coming soon</span>' : ''}
       </div>
@@ -567,7 +578,7 @@ function renderDialogStage(art) {
     thumbs.innerHTML = images
       .map(
         (img, i) =>
-          `<button type="button" data-thumb="${i}" aria-pressed="${i === state.activeImageIndex}" aria-label="Show image ${i + 1}">
+          `<button type="button" data-thumb="${i}" aria-pressed="${i === state.activeImageIndex}" aria-label="Show ${escapeHtml(img.caption || `image ${i + 1}`)}">
              <img src="${escapeHtml(img.src)}" alt="" />
            </button>`
       )
@@ -582,17 +593,22 @@ function renderDialogStage(art) {
 }
 
 function buildSeriesNav(art) {
-  if (!art.id?.startsWith("charjon-")) return "";
+  const series = getArtworkSeries(art);
+  if (!series) return "";
   const related = state.artworks
-    .filter((item) => item.id?.startsWith("charjon-") && item.id !== art.id)
-    .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+    .filter((item) => getArtworkSeries(item)?.id === series.id && item.id !== art.id)
+    .sort((a, b) => getArtworkSeries(a).order - getArtworkSeries(b).order);
   if (!related.length) return "";
   return `
     <section class="dialog-series" aria-labelledby="dialog-series-heading">
-      <h3 id="dialog-series-heading">Chārjon series</h3>
+      <h3 id="dialog-series-heading">${escapeHtml(series.name)}</h3>
       <div class="series-nav">
         ${related
-          .map((item) => `<button type="button" data-series-art="${escapeHtml(item.id)}">${escapeHtml(item.id.replace("charjon-", ""))}</button>`)
+          .map((item) => {
+            const itemSeries = getArtworkSeries(item);
+            const label = itemSeries.id === "charjon" ? String(itemSeries.order) : String(itemSeries.order).padStart(2, "0");
+            return `<button type="button" data-series-art="${escapeHtml(item.id)}" aria-label="Open ${escapeHtml(series.name)} work ${escapeHtml(label)}">${escapeHtml(label)}</button>`;
+          })
           .join("")}
       </div>
     </section>
@@ -626,6 +642,13 @@ function openArtwork(id, options = {}) {
     };
   }
 
+  const metaRows = [["Year", art.year], ["Medium", art.medium], ["Dimensions", art.dimensions]]
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<div class="dialog-meta-row"><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`)
+    .join("");
+  const metadata = metaRows ? `<dl class="dialog-meta">${metaRows}</dl>` : "";
+  const statement = art.thesis || art.description;
+  const statementBlock = statement ? `<div class="dialog-thesis"><h3>Thesis</h3><p>${escapeHtml(statement)}</p></div>` : "";
   $("#dialog-content").innerHTML = `
     <div class="dialog-layout">
       <div class="dialog-gallery">
@@ -646,16 +669,9 @@ function openArtwork(id, options = {}) {
             <span class="share-note" data-share-note role="status" aria-live="polite"></span>
           </div>
         </div>
-        <dl class="dialog-meta">
-          <div class="dialog-meta-row"><dt>Year</dt><dd>${escapeHtml(art.year)}</dd></div>
-          <div class="dialog-meta-row"><dt>Medium</dt><dd>${escapeHtml(art.medium)}</dd></div>
-          <div class="dialog-meta-row"><dt>Dimensions</dt><dd>${escapeHtml(art.dimensions)}</dd></div>
-        </dl>
+        ${metadata}
         ${buildSeriesNav(art)}
-        <div class="dialog-thesis">
-          <h3>Thesis</h3>
-          <p>${escapeHtml(art.thesis || art.description || "Statement coming soon.")}</p>
-        </div>
+        ${statementBlock}
         ${buildShopBlock(art)}
       </div>
     </div>

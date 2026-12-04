@@ -429,6 +429,320 @@
         { "src": "assets/artwork/buldak-spicy-ramen.jpg", "alt": "Buldak Spicy Ramen typography recipe poster — full view", "caption": "Full poster" }
       ],
       "products": []
+    },
+    {
+      "id": "ma005a-narrative-painting",
+      "title": "Narrative painting (provisional)",
+      "collection": "Paintings",
+      "image": "assets/artwork/narrative-painting.jpg",
+      "imageMd": "assets/artwork/narrative-painting-md.jpg",
+      "alt": "Narrative painting (provisional); full artwork view.",
+      "aspectRatio": "2500 / 1892",
+      "featured": false,
+      "tags": [
+        "painting"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/narrative-painting.jpg",
+          "alt": "Narrative painting (provisional); full artwork view.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-chiaroscuro-still-life",
+      "title": "Chiaroscuro still life (provisional)",
+      "collection": "Paintings",
+      "image": "assets/artwork/chiaroscuro-still-life.jpg",
+      "imageMd": "assets/artwork/chiaroscuro-still-life-md.jpg",
+      "alt": "Chiaroscuro with Real Still Life Objects (provisional); full artwork view.",
+      "aspectRatio": "2500 / 1885",
+      "featured": false,
+      "tags": [
+        "painting"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/chiaroscuro-still-life.jpg",
+          "alt": "Chiaroscuro with Real Still Life Objects (provisional); full artwork view.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-photography-01",
+      "title": "Night-lit building (provisional)",
+      "collection": "Photography",
+      "image": "assets/artwork/ma005a-photography-01.jpg",
+      "imageMd": "assets/artwork/ma005a-photography-01-md.jpg",
+      "alt": "Low-angle nighttime photograph of a tall illuminated building against a dark sky.",
+      "aspectRatio": "3 / 2",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-photography-01.jpg",
+          "alt": "Low-angle nighttime photograph of a tall illuminated building against a dark sky.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-photography-02",
+      "title": "Waterfowl (provisional)",
+      "collection": "Photography",
+      "image": "assets/artwork/ma005a-photography-02.jpg",
+      "imageMd": "assets/artwork/ma005a-photography-02-md.jpg",
+      "alt": "Photograph of waterfowl moving across rippled water, with horizontal reflections.",
+      "aspectRatio": "3839 / 2559",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-photography-02.jpg",
+          "alt": "Photograph of waterfowl moving across rippled water, with horizontal reflections.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-01",
+      "title": "Ceramic work 01 (provisional)",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-01.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-01-md.jpg",
+      "alt": "Low rounded black ridged bowl. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-01.jpg",
+          "alt": "Low rounded black ridged bowl. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-02",
+      "title": "Ceramic work 02 (provisional)",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-02.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-02-md.jpg",
+      "alt": "Pale fluted bowl. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-02.jpg",
+          "alt": "Pale fluted bowl. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-03",
+      "title": "Ceramic work 03 (provisional)",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-03.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-03-md.jpg",
+      "alt": "Black-and-pale stacked sculptural vessel. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-03.jpg",
+          "alt": "Assembled composition of a black-and-pale ceramic work.",
+          "caption": "Assembled composition"
+        },
+        {
+          "src": "assets/artwork/ma005a-sculpture-04.jpg",
+          "alt": "Middle component of the assembled ceramic work.",
+          "caption": "Middle component"
+        },
+        {
+          "src": "assets/artwork/ma005a-sculpture-05.jpg",
+          "alt": "Bottom component of the assembled ceramic work.",
+          "caption": "Bottom component"
+        },
+        {
+          "src": "assets/artwork/ma005a-sculpture-08.jpg",
+          "alt": "Top component of the assembled ceramic work.",
+          "caption": "Top component"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-06",
+      "title": "Ceramic work 06 (provisional)",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-06.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-06-md.jpg",
+      "alt": "Olive-toned pierced bowl. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-06.jpg",
+          "alt": "Olive-toned pierced bowl. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-07",
+      "title": "Ceramic work 07 (provisional)",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-07.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-07-md.jpg",
+      "alt": "Dark textured bowl with raised circular details. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-07.jpg",
+          "alt": "Dark textured bowl with raised circular details. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-the-eleventh-hour-01",
+      "title": "The Eleventh Hour — 01 (provisional)",
+      "collection": "Graphic Design",
+      "image": "assets/artwork/the-eleventh-hour-01.jpg",
+      "imageMd": "assets/artwork/the-eleventh-hour-01-md.jpg",
+      "alt": "The Eleventh Hour project, page 1 of 4; full cover composition with typography and illustration.",
+      "aspectRatio": "1313 / 2000",
+      "featured": false,
+      "tags": [
+        "design",
+        "graphic design",
+        "typography",
+        "illustration",
+        "book cover"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/the-eleventh-hour-01.jpg",
+          "alt": "The Eleventh Hour project, page 1 of 4; full cover composition with typography and illustration.",
+          "caption": "Full view"
+        }
+      ],
+      "series": {
+        "id": "the-eleventh-hour",
+        "name": "The Eleventh Hour",
+        "order": 1,
+        "total": 4
+      }
+    },
+    {
+      "id": "ma005a-the-eleventh-hour-02",
+      "title": "The Eleventh Hour — 02 (provisional)",
+      "collection": "Graphic Design",
+      "image": "assets/artwork/the-eleventh-hour-02.jpg",
+      "imageMd": "assets/artwork/the-eleventh-hour-02-md.jpg",
+      "alt": "The Eleventh Hour project, page 2 of 4; full cover composition with typography and illustration.",
+      "aspectRatio": "1313 / 2000",
+      "featured": false,
+      "tags": [
+        "design",
+        "graphic design",
+        "typography",
+        "illustration",
+        "book cover"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/the-eleventh-hour-02.jpg",
+          "alt": "The Eleventh Hour project, page 2 of 4; full cover composition with typography and illustration.",
+          "caption": "Full view"
+        }
+      ],
+      "series": {
+        "id": "the-eleventh-hour",
+        "name": "The Eleventh Hour",
+        "order": 2,
+        "total": 4
+      }
+    },
+    {
+      "id": "ma005a-the-eleventh-hour-03",
+      "title": "The Eleventh Hour — 03 (provisional)",
+      "collection": "Graphic Design",
+      "image": "assets/artwork/the-eleventh-hour-03.jpg",
+      "imageMd": "assets/artwork/the-eleventh-hour-03-md.jpg",
+      "alt": "The Eleventh Hour project, page 3 of 4; full cover composition with typography and illustration.",
+      "aspectRatio": "1313 / 2000",
+      "featured": false,
+      "tags": [
+        "design",
+        "graphic design",
+        "typography",
+        "illustration",
+        "book cover"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/the-eleventh-hour-03.jpg",
+          "alt": "The Eleventh Hour project, page 3 of 4; full cover composition with typography and illustration.",
+          "caption": "Full view"
+        }
+      ],
+      "series": {
+        "id": "the-eleventh-hour",
+        "name": "The Eleventh Hour",
+        "order": 3,
+        "total": 4
+      }
+    },
+    {
+      "id": "ma005a-the-eleventh-hour-04",
+      "title": "The Eleventh Hour — 04 (provisional)",
+      "collection": "Graphic Design",
+      "image": "assets/artwork/the-eleventh-hour-04.jpg",
+      "imageMd": "assets/artwork/the-eleventh-hour-04-md.jpg",
+      "alt": "The Eleventh Hour project, page 4 of 4; illustration-only composition.",
+      "aspectRatio": "1313 / 2000",
+      "featured": false,
+      "tags": [
+        "design",
+        "graphic design",
+        "illustration",
+        "book cover"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/the-eleventh-hour-04.jpg",
+          "alt": "The Eleventh Hour project, page 4 of 4; illustration-only composition.",
+          "caption": "Full view"
+        }
+      ],
+      "series": {
+        "id": "the-eleventh-hour",
+        "name": "The Eleventh Hour",
+        "order": 4,
+        "total": 4
+      }
     }
   ]
 }
