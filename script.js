@@ -9,13 +9,29 @@ const state = {
   artworks: [],
   journal: [],
   activeRoute: "home",
-  activeFilter: "all",
-  workGridRendered: false,
+  activeCategory: "all",
+  currentRoute: null,
+  renderedCategory: null,
   activeArtworkId: null,
   activeImageIndex: 0,
+  modalNavigation: null,
+  worksNotice: "",
+  previewTimer: null,
+  previewPointer: null,
+  previewTarget: null,
+  lastRenderedUrl: "",
+  initialRouteLoad: true,
 };
 
 const ROUTES = new Set(["home", "work", "diary", "contact"]);
+const CATEGORIES = [
+  { slug: "paintings", label: "Paintings", tags: ["painting"], coverId: "speakeasy" },
+  { slug: "photography", label: "Photography", tags: ["photography"], coverId: "spark-my-heart" },
+  { slug: "sculpture", label: "Ceramics & Sculpture", tags: ["sculpture", "ceramics"] },
+  { slug: "design", label: "Graphic Design", tags: ["design", "typography", "graphic design"], coverId: "buldak-spicy-ramen" },
+  { slug: "paper", label: "Drawing & Gouache", tags: ["paper", "drawing", "gouache"], coverId: "untitled-gouache" },
+];
+const CATEGORY_BY_SLUG = new Map(CATEGORIES.map((category) => [category.slug, category]));
 
 const $  = (sel, scope = document) => scope.querySelector(sel);
 const $$ = (sel, scope = document) => Array.from(scope.querySelectorAll(sel));
@@ -46,65 +62,160 @@ const mailtoUrl = ({ subject, body }) =>
 
 function artworkUrl(id) {
   const url = new URL(window.location.href);
-  url.hash = `#/work/${encodeURIComponent(id)}`;
+  url.hash = `#/works/all/art/${encodeURIComponent(id)}`;
   return url.toString();
 }
 
 /* ---------- Routing ---------- */
-function getHashParts() {
-  const hash = window.location.hash.replace(/^#\/?/, "").trim();
-  return hash ? hash.split("/").filter(Boolean) : [];
+function decodeRouteSegment(value) {
+  try { return decodeURIComponent(value); } catch { return null; }
 }
 
-function getRouteFromHash() {
-  const parts = getHashParts();
-  const hash = parts[0] || "";
-  if (!hash || hash === "top" || hash === "about") return "home";
-  // Legacy: "shop" route folds into "work"
-  if (hash === "shop") return "work";
-  return ROUTES.has(hash) ? hash : "home";
-}
-
-function getArtworkIdFromHash() {
-  const parts = getHashParts();
-  return parts[0] === "work" && parts[1] ? decodeURIComponent(parts[1]) : null;
-}
-
-function showRoute(route = getRouteFromHash()) {
-  state.activeRoute = route;
-  document.body.dataset.route = route;
-  $$("[data-view]").forEach((v) => { v.hidden = v.dataset.view !== route; });
-  if (route === "work" && !state.workGridRendered && state.artworks.length) {
-    renderWorkGrid();
-    state.workGridRendered = true;
+function parseRoute() {
+  const raw = window.location.hash.replace(/^#\/?/, "").trim();
+  const parts = raw ? raw.split("/").filter(Boolean) : [];
+  if (!parts.length || ["top", "about"].includes(parts[0])) return { view: "home", canonical: "#/" };
+  const first = parts[0];
+  if (first === "diary" || first === "contact") {
+    return parts.length === 1 ? { view: first, canonical: `#/${first}` } : { view: first, canonical: `#/${first}`, notice: "That address is incomplete; showing this page instead." };
   }
-  $$("[data-route-link]").forEach((link) =>
-    link.classList.toggle("is-active", link.dataset.routeLink === route)
-  );
-  // Close mobile nav on route change
+  if (first === "shop") return { view: "work", category: "all", canonical: "#/works/all", legacy: true };
+  if (first === "work") {
+    if (parts.length === 1) return { view: "work", category: "all", canonical: "#/works/all", legacy: true };
+    const id = decodeRouteSegment(parts[1]);
+    return id ? { view: "work", category: "all", artworkId: id, canonical: `#/works/all/art/${encodeURIComponent(id)}`, legacy: true } : { view: "work", category: "all", canonical: "#/works/all", notice: "That artwork link is malformed; showing all works." };
+  }
+  if (first !== "works") return { view: "home", canonical: "#/" };
+  if (parts.length === 1) return { view: "work", category: null, canonical: "#/works" };
+  const category = parts[1] === "all" || CATEGORY_BY_SLUG.has(parts[1]) ? parts[1] : null;
+  if (!category) return { view: "work", category: null, canonical: "#/works", notice: "That category is unavailable. Browse all works or choose a category." };
+  if (parts.length === 2) return { view: "work", category, canonical: `#/works/${category}` };
+  if (parts.length === 4 && parts[2] === "art") {
+    const artworkId = decodeRouteSegment(parts[3]);
+    return artworkId ? { view: "work", category, artworkId, canonical: `#/works/${category}/art/${encodeURIComponent(artworkId)}` } : { view: "work", category, canonical: `#/works/${category}`, notice: "That artwork link is malformed; showing its gallery." };
+  }
+  return { view: "work", category, canonical: `#/works/${category}`, notice: "That artwork address is incomplete; showing its gallery." };
+}
+
+function setHash(route, method = "replaceState", extraState = {}) {
+  const url = new URL(window.location.href);
+  url.hash = route;
+  history[method]({ ...(history.state || {}), ...extraState }, "", url);
+}
+
+function closeDialogUI() {
+  const dialog = $("#art-dialog");
+  if (dialog?.open) dialog.close();
+  state.activeArtworkId = null;
+  state.modalNavigation = null;
+}
+
+function showRoute({ preserveScroll = false } = {}) {
+  const previousRoute = state.currentRoute;
+  let route = parseRoute();
+  if (route.artworkId && state.artworks.length) {
+    const art = state.artworks.find((item) => item.id === route.artworkId);
+    const matches = art && (route.category === "all" || artworksForCategory(route.category).some((item) => item.id === art.id));
+    if (!matches) route = { ...route, artworkId: null, canonical: `#/works/${route.category}`, notice: art ? "That artwork is not in this category. Showing the category gallery." : "That artwork is unavailable. Showing its gallery." };
+  }
+  if (route.legacy || route.canonical !== window.location.hash) setHash(route.canonical, "replaceState");
+  if (route.view === "work" && route.category === null) {
+    state.activeRoute = "work";
+    state.currentRoute = route;
+    document.body.dataset.route = "work";
+    $$("[data-view]").forEach((view) => { view.hidden = view.dataset.view !== "work"; });
+    $("[data-works-landing]").hidden = false;
+    $("[data-works-gallery]").hidden = true;
+    cancelPreviewTimer();
+    setPreview($(".works-tile[data-category-slug='paintings']"));
+    closeDialogUI();
+    setNotice(route.notice || "");
+    updateActivePrimaryLinks("work");
+    closeMobileNav();
+    requestAnimationFrame(applyReveal);
+    state.lastRenderedUrl = window.location.href;
+    if (!preserveScroll && previousRoute?.view !== "work") window.scrollTo({ top: 0, behavior: "instant" });
+    return;
+  }
+  if (route.view === "work") {
+    cancelPreviewTimer();
+    const category = route.category || "all";
+    const changedGallery = previousRoute?.view !== "work" || previousRoute?.category !== category;
+    const sameArtwork = previousRoute?.artworkId && previousRoute.artworkId === route.artworkId;
+    state.activeRoute = "work";
+    state.activeCategory = category;
+    state.currentRoute = route;
+    document.body.dataset.route = "work";
+    $$("[data-view]").forEach((view) => { view.hidden = view.dataset.view !== "work"; });
+    $("[data-works-landing]").hidden = true;
+    $("[data-works-gallery]").hidden = false;
+    if (state.renderedCategory !== category) {
+      renderWorkGrid(category);
+      state.renderedCategory = category;
+    }
+    setNotice(route.notice || "");
+    updateGalleryNavigation(category);
+    updateActivePrimaryLinks("work");
+    closeMobileNav();
+    if (route.artworkId) {
+      if (history.state?.maArtworkOpen && history.state.maParentHash === "#/" && previousRoute?.view === "home") {
+        state.activeRoute = "home";
+        state.currentRoute = { view: "home", artworkId: route.artworkId };
+        $$("[data-view]").forEach((view) => { view.hidden = view.dataset.view !== "home"; });
+        openArtwork(route.artworkId, { updateHash: false, openedInApp: true, parentHash: "#/" });
+        state.lastRenderedUrl = window.location.href;
+        return;
+      }
+      if (!sameArtwork || !$("#art-dialog")?.open) openArtwork(route.artworkId, { updateHash: false, openedInApp: !state.initialRouteLoad && Boolean(previousRoute?.view && history.state?.maArtworkOpen === true), parentHash: !state.initialRouteLoad && previousRoute?.view === "work" ? `#/works/${state.activeCategory}` : "#/works/all" });
+    } else closeDialogUI();
+    requestAnimationFrame(applyReveal);
+    if (!preserveScroll && changedGallery) focusGalleryHeading();
+    state.lastRenderedUrl = window.location.href;
+    return;
+  }
+  state.activeRoute = route.view;
+  state.currentRoute = route;
+  document.body.dataset.route = route.view;
+  $$("[data-view]").forEach((view) => { view.hidden = view.dataset.view !== route.view; });
+  closeDialogUI();
+  updateActivePrimaryLinks(route.view);
+  closeMobileNav();
+  if (!preserveScroll && previousRoute?.view !== route.view) window.scrollTo({ top: 0, behavior: "instant" });
+  requestAnimationFrame(applyReveal);
+  state.lastRenderedUrl = window.location.href;
+}
+
+function closeMobileNav() {
   $(".site-nav")?.classList.remove("is-open");
   $(".nav-toggle")?.setAttribute("aria-expanded", "false");
-  // Close modal on route change
-  const dialog = $("#art-dialog");
-  if (dialog && dialog.open) {
-    if (dialog.close) dialog.close();
-    else dialog.removeAttribute("open");
-  }
-  window.scrollTo({ top: 0, behavior: "instant" });
-  requestAnimationFrame(applyReveal);
-  const linkedArtworkId = getArtworkIdFromHash();
-  if (route === "work" && linkedArtworkId) {
-    requestAnimationFrame(() => openArtwork(linkedArtworkId, { updateHash: false }));
-  }
+}
+
+function updateActivePrimaryLinks(route) {
+  $$("[data-route-link]").forEach((link) => {
+    const active = link.dataset.routeLink === route;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function focusGalleryHeading() {
+  const heading = $("#gallery-title");
+  if (!heading) return;
+  const header = $(".site-header");
+  const top = heading.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 0) - 12;
+  window.scrollTo({ top, behavior: "instant" });
+  heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
 }
 
 function setupNav() {
   const toggle = $(".nav-toggle");
   const nav = $(".site-nav");
-  const closeNav = () => {
-    nav?.classList.remove("is-open");
-    toggle?.setAttribute("aria-expanded", "false");
-  };
+  const closeNav = closeMobileNav;
+  const syncHeaderHeight = () => document.documentElement.style.setProperty("--site-header-height", `${$(".site-header")?.offsetHeight || 0}px`);
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight, { passive: true });
   toggle?.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(isOpen));
@@ -121,7 +232,12 @@ function setupNav() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav?.classList.contains("is-open")) closeNav();
   });
-  window.addEventListener("hashchange", () => showRoute());
+  window.addEventListener("hashchange", () => {
+    if (state.lastRenderedUrl !== window.location.href) showRoute();
+  });
+  window.addEventListener("popstate", () => {
+    if (state.lastRenderedUrl !== window.location.href) showRoute({ preserveScroll: true });
+  });
   showRoute();
 }
 
@@ -219,7 +335,7 @@ function applyHero() {
   const cta = $("[data-hero-cta]");
   if (cta) {
     // Always open the artwork modal — predictable UX. Keep href as fallback.
-    cta.href = "#/work";
+    cta.href = "#/works/all";
     cta.dataset.heroArtId = art.id;
     cta.textContent = "View artwork →";
     cta.addEventListener("click", (e) => {
@@ -230,9 +346,126 @@ function applyHero() {
 }
 
 /* ---------- Work catalog ---------- */
-function visibleArtworks() {
-  if (state.activeFilter === "all") return state.artworks;
-  return state.artworks.filter((a) => (a.tags || []).includes(state.activeFilter));
+function normalizeTag(value) { return String(value || "").trim().toLowerCase(); }
+
+function artworksForCategory(slug) {
+  if (slug === "all") return state.artworks;
+  const category = CATEGORY_BY_SLUG.get(slug);
+  if (!category) return [];
+  const matches = new Set(category.tags.map(normalizeTag));
+  return state.artworks.filter((art) => (art.tags || []).some((tag) => matches.has(normalizeTag(tag))));
+}
+
+function setNotice(message) {
+  state.worksNotice = message;
+  const notice = $("#works-notice");
+  if (!notice) return;
+  notice.textContent = message;
+  notice.hidden = !message;
+}
+
+function categoryCount(category) { return artworksForCategory(category.slug).length; }
+
+function renderWorksLanding() {
+  const rail = $(".works-rail");
+  if (!rail) return;
+  $$("[data-category-slug]", rail).forEach((tile) => {
+    const category = CATEGORY_BY_SLUG.get(tile.dataset.categorySlug);
+    const count = categoryCount(category);
+    const artworks = artworksForCategory(category.slug);
+    const cover = state.artworks.find((art) => art.id === category.coverId && artworks.some((item) => item.id === art.id)) || artworks[0];
+    const countLabel = count ? `${String(CATEGORIES.indexOf(category) + 1).padStart(2, "0")} / ${count} ${count === 1 ? "work" : "works"}` : `${String(CATEGORIES.indexOf(category) + 1).padStart(2, "0")} / forthcoming`;
+    tile.querySelector("[data-tile-count]").textContent = countLabel;
+    tile.classList.toggle("is-empty", count === 0);
+    const title = tile.querySelector("[data-tile-art-title]");
+    if (title) title.textContent = cover?.title || "Collection in preparation";
+    if (cover) {
+      const image = tile.querySelector("[data-tile-image]");
+      const candidates = artworks.filter((art) => art.imageMd || art.image);
+      const preferred = candidates.findIndex((art) => art.id === cover.id);
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      let candidateIndex = preferred;
+      img.onerror = () => {
+        candidateIndex += 1;
+        if (candidateIndex < candidates.length) img.src = candidates[candidateIndex].imageMd || candidates[candidateIndex].image;
+      };
+      img.src = cover.imageMd || cover.image;
+      image.replaceChildren(img);
+      tile.setAttribute("aria-label", `${category.label}, ${count} ${count === 1 ? "work" : "works"}${cover ? `; preview ${cover.title}` : ""}`);
+    } else {
+      const image = tile.querySelector("[data-tile-image]");
+      if (image) image.replaceChildren(Object.assign(document.createElement("span"), { className: "works-empty-title", textContent: "Forthcoming" }));
+      tile.setAttribute("aria-label", `${category.label}, collection forthcoming`);
+    }
+  });
+  const hint = $("[data-works-hint]");
+  if (hint && matchMedia("(hover: hover) and (pointer: fine)").matches) hint.textContent = "Hover or focus to preview · Select to enter";
+  else if (hint) hint.textContent = "Select a category";
+}
+
+function updateGalleryNavigation(category) {
+  const label = category === "all" ? "All works" : CATEGORY_BY_SLUG.get(category)?.label || "All works";
+  const items = artworksForCategory(category);
+  const heading = $("#gallery-title");
+  if (heading) heading.textContent = label;
+  const count = $("[data-gallery-count]");
+  if (count) count.textContent = `${items.length} ${items.length === 1 ? "work" : "works"}`;
+  $$("[data-gallery-category]").forEach((link) => {
+    const active = link.dataset.galleryCategory === category;
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  const empty = $(`[data-empty-gallery]`);
+  if (empty) empty.hidden = items.length > 0;
+  const grid = $("#work-grid");
+  if (grid) grid.hidden = items.length === 0;
+  if (items.length) requestAnimationFrame(() => {
+    const nav = $(".category-nav");
+    const active = $("[data-gallery-category][aria-current='page']");
+    if (nav && active) nav.scrollTo({ left: Math.max(0, active.offsetLeft - nav.offsetLeft - 16), behavior: "instant" });
+  });
+}
+
+function setPreview(tile) {
+  $$(".works-tile").forEach((item) => item.classList.toggle("is-preview", item === tile));
+}
+
+function cancelPreviewTimer() {
+  if (state.previewTimer) clearTimeout(state.previewTimer);
+  state.previewTimer = null;
+  state.previewTarget = null;
+}
+
+function setupWorksPreview() {
+  const rail = $(".works-rail");
+  if (!rail) return;
+  rail.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    state.previewPointer = { x: event.clientX, y: event.clientY };
+    const tile = event.target.closest(".works-tile");
+    if (!tile || tile.classList.contains("is-preview")) { cancelPreviewTimer(); return; }
+    if (state.previewTarget === tile) return;
+    cancelPreviewTimer();
+    const target = tile;
+    state.previewTarget = target;
+    state.previewTimer = setTimeout(() => {
+      const point = state.previewPointer;
+      if (state.previewTarget === target && point && document.elementFromPoint(point.x, point.y)?.closest(".works-tile") === target) setPreview(target);
+      state.previewTimer = null;
+      state.previewTarget = null;
+    }, 100);
+  });
+  rail.addEventListener("pointerleave", cancelPreviewTimer);
+  rail.addEventListener("focusin", (event) => {
+    const tile = event.target.closest(".works-tile");
+    if (tile) { cancelPreviewTimer(); setPreview(tile); }
+  });
+  rail.addEventListener("click", (event) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") cancelPreviewTimer();
+  });
 }
 
 function classifyCard(art) {
@@ -266,30 +499,12 @@ function buildArtworkCard(art) {
   `;
 }
 
-function renderWorkFilters() {
-  const tagSet = new Set(["all"]);
-  state.artworks.forEach((a) => (a.tags || []).forEach((t) => tagSet.add(t)));
-  // Stable sort: 'all' first, then alpha
-  const tags = ["all", ...Array.from(tagSet).filter((t) => t !== "all").sort()];
-  const wrap = $("#work-filters");
-  if (!wrap) return;
-  wrap.innerHTML = tags
-    .map((t) => `<button class="filter-btn" type="button" data-filter="${escapeHtml(t)}" aria-pressed="${t === state.activeFilter}">${escapeHtml(t)}</button>`)
-    .join("");
-  $$(".filter-btn", wrap).forEach((btn) =>
-    btn.addEventListener("click", () => {
-      state.activeFilter = btn.dataset.filter;
-      renderWorkFilters();
-      renderWorkGrid();
-    })
-  );
-}
-
-function renderWorkGrid() {
+function renderWorkGrid(category = state.activeCategory) {
   const grid = $("#work-grid");
   if (!grid) return;
-  grid.innerHTML = visibleArtworks().map(buildArtworkCard).join("");
-  $$("[data-art-id]", grid).forEach((b) => b.addEventListener("click", () => openArtwork(b.dataset.artId)));
+  const items = artworksForCategory(category);
+  grid.innerHTML = items.map(buildArtworkCard).join("");
+  $$("[data-art-id]", grid).forEach((button) => button.addEventListener("click", () => openArtwork(button.dataset.artId, { opener: button })));
   applyReveal();
 }
 
@@ -385,13 +600,30 @@ function buildSeriesNav(art) {
 }
 
 function openArtwork(id, options = {}) {
-  const { updateHash = true } = options;
+  const { updateHash = true, opener = null, openedInApp = false, related = false } = options;
   const art = state.artworks.find((a) => a.id === id);
   if (!art) return;
   state.activeArtworkId = id;
   state.activeImageIndex = 0;
   if (updateHash) {
-    history.pushState(null, "", artworkUrl(id));
+    const parentHash = related && state.modalNavigation?.parentHash ? state.modalNavigation.parentHash : state.activeRoute === "work" ? `#/works/${state.activeCategory}` : (window.location.hash || "#/");
+    const contextCategory = state.activeRoute === "work" ? state.activeCategory : "all";
+    const detailHash = `#/works/${contextCategory}/art/${encodeURIComponent(id)}`;
+    const replacingDetail = related && Boolean(parseRoute().artworkId);
+    const remainsInAppHistory = related ? Boolean(state.modalNavigation?.openedInApp) : true;
+    setHash(detailHash, replacingDetail ? "replaceState" : "pushState", {
+      maArtworkOpen: remainsInAppHistory,
+      maParentHash: parentHash,
+      maOpener: opener?.dataset?.artId || null,
+    });
+    state.modalNavigation = { openedInApp: remainsInAppHistory, parentHash, opener: opener || state.modalNavigation?.opener || null };
+    state.lastRenderedUrl = window.location.href;
+  } else {
+    state.modalNavigation = {
+      openedInApp,
+      parentHash: options.parentHash || (openedInApp ? history.state?.maParentHash || (state.activeRoute === "work" ? `#/works/${state.activeCategory}` : "#/works/all") : "#/works/all"),
+      opener: null,
+    };
   }
 
   $("#dialog-content").innerHTML = `
@@ -403,7 +635,7 @@ function openArtwork(id, options = {}) {
       <div class="dialog-copy">
         <p class="eyebrow">${escapeHtml(art.collection || "Artwork")}</p>
         <div class="dialog-title-row">
-          <h2 id="dialog-title">${escapeHtml(art.title)}</h2>
+          <h2 id="dialog-title" tabindex="-1">${escapeHtml(art.title)}</h2>
           <div class="dialog-share-wrap">
             <button class="dialog-share-btn" type="button" data-share-art="${escapeHtml(art.id)}" aria-label="Share ${escapeHtml(art.title)}">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -432,10 +664,11 @@ function openArtwork(id, options = {}) {
   const dialog = $("#art-dialog");
   $("[data-share-art]")?.addEventListener("click", () => shareArtwork(art));
   $$("[data-series-art]").forEach((button) =>
-    button.addEventListener("click", () => openArtwork(button.dataset.seriesArt))
+    button.addEventListener("click", () => openArtwork(button.dataset.seriesArt, { related: true }))
   );
-  if (dialog.showModal) dialog.showModal();
-  else dialog.setAttribute("open", "");
+  if (!dialog.open && dialog.showModal) dialog.showModal();
+  else if (!dialog.open) dialog.setAttribute("open", "");
+  if (related) $("#dialog-title")?.focus({ preventScroll: true });
 }
 
 async function copyText(text) {
@@ -496,11 +729,19 @@ async function shareArtwork(art) {
 function setupDialog() {
   const dialog = $("#art-dialog");
   const closeDialog = () => {
-    if (dialog.close) dialog.close();
-    else dialog.removeAttribute("open");
-    if (getArtworkIdFromHash()) history.pushState(null, "", "#/work");
+    const navigation = state.modalNavigation;
+    if (navigation?.openedInApp && history.state?.maArtworkOpen) {
+      history.back();
+      return;
+    }
+    const parentHash = navigation?.parentHash || "#/works/all";
+    setHash(parentHash, "replaceState", { maArtworkOpen: false });
+    closeDialogUI();
+    showRoute();
+    focusGalleryHeading();
   };
   $(".dialog-close")?.addEventListener("click", closeDialog);
+  dialog?.addEventListener("cancel", (event) => { event.preventDefault(); closeDialog(); });
   // Click backdrop to close
   dialog?.addEventListener("click", (e) => {
     if (e.target === dialog) {
@@ -561,8 +802,12 @@ async function init() {
     state.site = s;
     state.artworks = Array.isArray(a) ? a : a.items || [];
     state.journal = Array.isArray(j) ? j : j.items || [];
+    state.renderedCategory = null;
+    renderWorksLanding();
+    setupWorksPreview();
     applySiteContent();
     showRoute();
+    state.initialRouteLoad = false;
   } catch (err) {
     document.body.insertAdjacentHTML(
       "afterbegin",
