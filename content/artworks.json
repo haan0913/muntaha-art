@@ -789,11 +789,13 @@
     },
     {
       "id": "ma005a-narrative-painting",
-      "title": "01",
+      "title": "Excitements",
+      "year": "2025",
+      "medium": "Acrylic on canvas",
       "collection": "Paintings",
       "image": "assets/artwork/narrative-painting.jpg",
       "imageMd": "assets/artwork/narrative-painting-md.jpg",
-      "alt": "Narrative painting (provisional); full artwork view.",
+      "alt": "Excitements — a microphone, book, white rose and other objects on a red table.",
       "aspectRatio": "2500 / 1892",
       "featured": false,
       "tags": [
@@ -802,7 +804,7 @@
       "images": [
         {
           "src": "assets/artwork/narrative-painting.jpg",
-          "alt": "Narrative painting (provisional); full artwork view.",
+          "alt": "Excitements — a microphone, book, white rose and other objects on a red table.",
           "caption": "Full view"
         }
       ]
@@ -823,6 +825,50 @@
         {
           "src": "assets/artwork/chiaroscuro-still-life.jpg",
           "alt": "Chiaroscuro with Real Still Life Objects (provisional); full artwork view.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma008-pomegranates",
+      "title": "Untitled",
+      "medium": "Oil on canvas",
+      "dimensions": "8 × 8 in",
+      "collection": "Paintings",
+      "image": "assets/artwork/ma008-pomegranates.jpg",
+      "imageMd": "assets/artwork/ma008-pomegranates-md.jpg",
+      "alt": "Oil painting of two pomegranates on a branch against an orange background.",
+      "aspectRatio": "1847 / 1830",
+      "featured": false,
+      "tags": [
+        "painting"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma008-pomegranates.jpg",
+          "alt": "Oil painting of two pomegranates on a branch against an orange background.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma008-naris-forms",
+      "title": "Naris",
+      "year": "2025",
+      "medium": "Oil on canvas",
+      "collection": "Paintings",
+      "image": "assets/artwork/ma008-naris-forms.jpg",
+      "imageMd": "assets/artwork/ma008-naris-forms-md.jpg",
+      "alt": "Three white plaster forms, including a nose, on a turquoise surface against a gray background.",
+      "aspectRatio": "3026 / 2189",
+      "featured": false,
+      "tags": [
+        "painting"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma008-naris-forms.jpg",
+          "alt": "Three white plaster forms, including a nose, on a turquoise surface against a gray background.",
           "caption": "Full view"
         }
       ]
