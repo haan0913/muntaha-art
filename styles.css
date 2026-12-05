@@ -400,24 +400,23 @@ main { display: block; }
   border-color: var(--ink);
 }
 
-/* ---------- Work catalog: masonry (CSS multi-column, no row gaps) ---------- */
+/* ---------- Work catalog: responsive row-major grid ---------- */
 .catalog {
-  display: block;
-  column-count: 3;
-  column-gap: var(--gap-12);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--gap-12);
   padding-block: clamp(1rem, 2vw, 1.5rem) clamp(4rem, 8vw, 7rem);
 }
 
 .catalog-card {
   display: block;
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  page-break-inside: avoid;
+  min-width: 0;
   width: 100%;
   background: transparent;
   border: 0;
   padding: 0;
-  margin: 0 0 var(--gap-12);
+  margin: 0;
   text-align: left;
   cursor: pointer;
   color: inherit;
@@ -978,7 +977,7 @@ main { display: block; }
   .contact { grid-template-columns: 1fr; gap: 2rem; }
   .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-heading { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 1.25rem; }
-  .catalog { column-count: 2; }
+  .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .diary-entry {
     grid-column: 1 / -1;
     grid-template-columns: 1fr;
@@ -1048,7 +1047,7 @@ main { display: block; }
   .browse-grid { grid-template-columns: 1fr; }
   .browse-card { min-height: 9rem; }
 
-  .catalog { column-count: 1; }
+  .catalog { grid-template-columns: minmax(0, 1fr); }
 
   .hero-caption {
     grid-template-columns: 1fr;
@@ -1194,7 +1193,6 @@ main { display: block; }
   padding-bottom: 0.28rem;
 }
 .works-all-link span { font-size: 1rem; }
-.works-hint { color: var(--muted); font-size: 0.68rem; text-align: right; }
 .works-rail {
   display: flex;
   align-items: stretch;
@@ -1338,7 +1336,6 @@ main { display: block; }
 @media (max-width: 360px) {
   .works-landing { padding-inline: 16px; }
   .works-heading h1 { font-size: 3.45rem; }
-  .works-hint { font-size: 0.62rem; }
 }
 
 /* MA-009: labeled artwork/reference switcher; existing dialogs unchanged. */

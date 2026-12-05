@@ -1,6 +1,6 @@
 /* ==========================================================
    MUNTAHA RAHMAN — site script
-   Hash routing, JSON-driven rendering, modal with shop variants.
+   Path routing with legacy hash compatibility, JSON-driven rendering, modal with shop variants.
    No random tilt/float; structured reveal animation only.
    ========================================================== */
 
@@ -49,8 +49,10 @@ const money = (v) => {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(v);
 };
 
+const rootAsset = (value) => value && !value.startsWith("/") ? "/" + value : value;
+
 async function loadJson(path) {
-  const r = await fetch(path, { cache: "no-store" });
+  const r = await fetch(rootAsset(path), { cache: "no-store" });
   if (!r.ok) throw new Error(`Could not load ${path}`);
   return r.json();
 }
@@ -61,7 +63,7 @@ const mailtoUrl = ({ subject, body }) =>
   `mailto:${encodeURIComponent(studioEmail())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 function artworkUrl(id) {
-  return new URL(`/artwork/${encodeURIComponent(id)}/`, window.location.origin).toString();
+  return new URL(`/artwork/${encodeURIComponent(id)}`, window.location.origin).toString();
 }
 
 /* ---------- Routing ---------- */
@@ -70,35 +72,36 @@ function decodeRouteSegment(value) {
 }
 
 function parseRoute() {
-  const raw = window.location.hash.replace(/^#\/?/, "").trim();
+  const fragment = window.location.hash;
+  const oldRoute = /^#(?:\/|(?:home|top|about|work|works|shop|diary|contact)(?:\/|$))/.test(fragment);
+  const raw = (oldRoute ? fragment.slice(1) : window.location.pathname).replace(/^\/+/, "").trim();
   const parts = raw ? raw.split("/").filter(Boolean) : [];
-  if (!parts.length || ["top", "about"].includes(parts[0])) return { view: "home", canonical: "#/" };
+  if (!parts.length || ["top", "about"].includes(parts[0])) return { view: "home", canonical: "/" };
   const first = parts[0];
-  if (first === "diary") return { view: "home", canonical: "#/" };
+  if (first === "diary") return { view: "home", canonical: "/" };
   if (first === "contact") {
-    return parts.length === 1 ? { view: first, canonical: `#/${first}` } : { view: first, canonical: `#/${first}`, notice: "That address is incomplete; showing this page instead." };
+    return parts.length === 1 ? { view: first, canonical: `/${first}` } : { view: first, canonical: `/${first}`, notice: "That address is incomplete; showing this page instead." };
   }
-  if (first === "shop") return { view: "work", category: "all", canonical: "#/works/all", legacy: true };
+  if (first === "shop") return { view: "work", category: "all", canonical: "/works/all", legacy: true };
   if (first === "work") {
-    if (parts.length === 1) return { view: "work", category: "all", canonical: "#/works/all", legacy: true };
+    if (parts.length === 1) return { view: "work", category: "all", canonical: "/works/all", legacy: true };
     const id = decodeRouteSegment(parts[1]);
-    return id ? { view: "work", category: "all", artworkId: id, canonical: `#/works/all/art/${encodeURIComponent(id)}`, legacy: true } : { view: "work", category: "all", canonical: "#/works/all", notice: "That artwork link is malformed; showing all works." };
+    return id ? { view: "work", category: "all", artworkId: id, canonical: `/works/all/art/${encodeURIComponent(id)}`, legacy: true } : { view: "work", category: "all", canonical: "/works/all", notice: "That artwork link is malformed; showing all works." };
   }
-  if (first !== "works") return { view: "home", canonical: "#/" };
-  if (parts.length === 1) return { view: "work", category: null, canonical: "#/works" };
+  if (first !== "works") return { view: "home", canonical: "/" };
+  if (parts.length === 1) return { view: "work", category: null, canonical: "/works" };
   const category = parts[1] === "all" || CATEGORY_BY_SLUG.has(parts[1]) ? parts[1] : null;
-  if (!category) return { view: "work", category: null, canonical: "#/works", notice: "That category is unavailable. Browse all works or choose a category." };
-  if (parts.length === 2) return { view: "work", category, canonical: `#/works/${category}` };
+  if (!category) return { view: "work", category: null, canonical: "/works", notice: "That category is unavailable. Browse all works or choose a category." };
+  if (parts.length === 2) return { view: "work", category, canonical: `/works/${category}` };
   if (parts.length === 4 && parts[2] === "art") {
     const artworkId = decodeRouteSegment(parts[3]);
-    return artworkId ? { view: "work", category, artworkId, canonical: `#/works/${category}/art/${encodeURIComponent(artworkId)}` } : { view: "work", category, canonical: `#/works/${category}`, notice: "That artwork link is malformed; showing its gallery." };
+    return artworkId ? { view: "work", category, artworkId, canonical: `/works/${category}/art/${encodeURIComponent(artworkId)}` } : { view: "work", category, canonical: `/works/${category}`, notice: "That artwork link is malformed; showing its gallery." };
   }
-  return { view: "work", category, canonical: `#/works/${category}`, notice: "That artwork address is incomplete; showing its gallery." };
+  return { view: "work", category, canonical: `/works/${category}`, notice: "That artwork address is incomplete; showing its gallery." };
 }
 
-function setHash(route, method = "replaceState", extraState = {}) {
-  const url = new URL(window.location.href);
-  url.hash = route;
+function setRouteUrl(route, method = "replaceState", extraState = {}) {
+  const url = new URL(route.replace(/^#/, ""), window.location.origin);
   history[method]({ ...(history.state || {}), ...extraState }, "", url);
 }
 
@@ -113,13 +116,13 @@ function showRoute({ preserveScroll = false } = {}) {
   const previousRoute = state.currentRoute;
   let route = parseRoute();
   // The historical source is now supporting material, not a standalone artwork.
-  if (route.artworkId === "ma005a-the-eleventh-hour-04") route = { view: "work", category: "design", canonical: "#/works/design" };
+  if (route.artworkId === "ma005a-the-eleventh-hour-04") route = { view: "work", category: "design", canonical: "/works/design" };
   if (route.artworkId && state.artworks.length) {
     const art = state.artworks.find((item) => item.id === route.artworkId);
     const matches = art && (route.category === "all" || artworksForCategory(route.category).some((item) => item.id === art.id));
-    if (!matches) route = { ...route, artworkId: null, canonical: `#/works/${route.category}`, notice: art ? "That artwork is not in this category. Showing the category gallery." : "That artwork is unavailable. Showing its gallery." };
+    if (!matches) route = { ...route, artworkId: null, canonical: `/works/${route.category}`, notice: art ? "That artwork is not in this category. Showing the category gallery." : "That artwork is unavailable. Showing its gallery." };
   }
-  if (route.legacy || route.canonical !== window.location.hash) setHash(route.canonical, "replaceState");
+  if (route.legacy || route.canonical !== window.location.pathname || /^#(?:\/|(?:home|top|about|work|works|shop|diary|contact)(?:\/|$))/.test(window.location.hash)) setRouteUrl(route.canonical, "replaceState");
   if (route.view === "work" && route.category === null) {
     state.activeRoute = "work";
     state.currentRoute = route;
@@ -128,7 +131,8 @@ function showRoute({ preserveScroll = false } = {}) {
     $("[data-works-landing]").hidden = false;
     $("[data-works-gallery]").hidden = true;
     cancelPreviewTimer();
-    setPreview($(".works-tile[data-category-slug='paintings']"));
+    state.previewPointer = null;
+    setPreview(null);
     closeDialogUI();
     setNotice(route.notice || "");
     updateActivePrimaryLinks("work");
@@ -159,15 +163,15 @@ function showRoute({ preserveScroll = false } = {}) {
     updateActivePrimaryLinks("work");
     closeMobileNav();
     if (route.artworkId) {
-      if (history.state?.maArtworkOpen && history.state.maParentHash === "#/" && previousRoute?.view === "home") {
+      if (history.state?.maArtworkOpen && history.state.maParentHash === "/" && previousRoute?.view === "home") {
         state.activeRoute = "home";
         state.currentRoute = { view: "home", artworkId: route.artworkId };
         $$("[data-view]").forEach((view) => { view.hidden = view.dataset.view !== "home"; });
-        openArtwork(route.artworkId, { updateHash: false, openedInApp: true, parentHash: "#/" });
+        openArtwork(route.artworkId, { updateHash: false, openedInApp: true, parentHash: "/" });
         state.lastRenderedUrl = window.location.href;
         return;
       }
-      if (!sameArtwork || !$("#art-dialog")?.open) openArtwork(route.artworkId, { updateHash: false, openedInApp: !state.initialRouteLoad && Boolean(previousRoute?.view && history.state?.maArtworkOpen === true), parentHash: !state.initialRouteLoad && previousRoute?.view === "work" ? `#/works/${state.activeCategory}` : "#/works/all" });
+      if (!sameArtwork || !$("#art-dialog")?.open) openArtwork(route.artworkId, { updateHash: false, openedInApp: !state.initialRouteLoad && Boolean(previousRoute?.view && history.state?.maArtworkOpen === true), parentHash: !state.initialRouteLoad && previousRoute?.view === "work" ? `/works/${state.activeCategory}` : "/works/all" });
     } else closeDialogUI();
     requestAnimationFrame(applyReveal);
     if (!preserveScroll && changedGallery) focusGalleryHeading();
@@ -237,19 +241,16 @@ function setupNav() {
   // responsible for address-bar changes and Back/Forward traversal.
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest?.('a[href^="#/"]');
+    const link = event.target.closest?.('a[href^="/"]');
     if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
-    const hash = link.getAttribute("href");
+    const url = new URL(link.href, window.location.origin);
+    if (url.origin !== window.location.origin || !/^\/(?:$|works(?:\/|$)|contact(?:\/|$))/.test(url.pathname)) return;
     event.preventDefault();
-    if (window.location.hash !== hash) {
-      const url = new URL(window.location.href);
-      url.hash = hash;
-      history.pushState(null, "", url);
-    }
+    if (window.location.pathname !== url.pathname || window.location.hash) history.pushState(null, "", url);
     showRoute();
   });
   window.addEventListener("hashchange", () => {
-    if (state.lastRenderedUrl !== window.location.href) showRoute();
+    if (/^#(?:\/|(?:home|top|about|work|works|shop|diary|contact)(?:\/|$))/.test(window.location.hash) && state.lastRenderedUrl !== window.location.href) showRoute();
   });
   window.addEventListener("popstate", () => {
     if (state.lastRenderedUrl !== window.location.href) showRoute({ preserveScroll: true });
@@ -343,7 +344,7 @@ function applyHero() {
   const img = $("[data-hero-img]");
   if (img) {
     img.style.aspectRatio = portrait ? "auto" : (art.aspectRatio || "auto");
-    img.src = portrait ? about.portraitImage : art.image;
+    img.src = rootAsset(portrait ? about.portraitImage : art.image);
     img.alt = portrait ? (about.portraitAlt || "Artist at a gallery exhibition") : (art.alt || art.title);
   }
   const title = $("[data-hero-title]");
@@ -355,7 +356,7 @@ function applyHero() {
   const cta = $("[data-hero-cta]");
   if (cta) {
     // Always open the artwork modal — predictable UX. Keep href as fallback.
-    cta.href = "#/works/all";
+    cta.href = "/works/all/art/" + encodeURIComponent(art.id);
     cta.dataset.heroArtId = art.id;
     cta.textContent = "View artwork →";
     cta.addEventListener("click", (e) => {
@@ -408,9 +409,9 @@ function renderWorksLanding() {
       let candidateIndex = preferred;
       img.onerror = () => {
         candidateIndex += 1;
-        if (candidateIndex < candidates.length) img.src = candidates[candidateIndex].imageMd || candidates[candidateIndex].image;
+        if (candidateIndex < candidates.length) img.src = rootAsset(candidates[candidateIndex].imageMd || candidates[candidateIndex].image);
       };
-      img.src = cover.imageMd || cover.image;
+      img.src = rootAsset(cover.imageMd || cover.image);
       image.replaceChildren(img);
       tile.setAttribute("aria-label", `${category.label}, ${count} ${count === 1 ? "work" : "works"}${cover ? `; preview ${cover.title}` : ""}`);
     } else {
@@ -419,9 +420,7 @@ function renderWorksLanding() {
       tile.setAttribute("aria-label", `${category.label}, collection forthcoming`);
     }
   });
-  const hint = $("[data-works-hint]");
-  if (hint && matchMedia("(hover: hover) and (pointer: fine)").matches) hint.textContent = "Hover or focus to preview · Select to enter";
-  else if (hint) hint.textContent = "Select a category";
+
 }
 
 function updateGalleryNavigation(category) {
@@ -474,13 +473,22 @@ function setupWorksPreview() {
       state.previewTarget = null;
     }, 100);
   });
-  rail.addEventListener("pointerleave", cancelPreviewTimer);
+  const resetPreview = () => {
+    cancelPreviewTimer();
+    state.previewPointer = null;
+    setPreview(null);
+  };
+  rail.addEventListener("pointerleave", resetPreview);
+  rail.addEventListener("pointercancel", resetPreview);
   rail.addEventListener("focusin", (event) => {
     const tile = event.target.closest(".works-tile");
-    if (tile) { cancelPreviewTimer(); setPreview(tile); }
+    if (tile && tile.matches(":focus-visible")) { cancelPreviewTimer(); setPreview(tile); }
+  });
+  rail.addEventListener("focusout", (event) => {
+    if (!rail.contains(event.relatedTarget)) resetPreview();
   });
   rail.addEventListener("click", (event) => {
-    if (event.pointerType === "touch" || event.pointerType === "pen") cancelPreviewTimer();
+    if (event.pointerType === "touch" || event.pointerType === "pen") resetPreview();
   });
 }
 
@@ -503,7 +511,7 @@ function getArtworkSeries(art) {
 function buildArtworkCard(art) {
   const ratio = art.aspectRatio || "4 / 5";
   const cls = classifyCard(art);
-  const src = art.imageMd || art.image;
+  const src = rootAsset(art.imageMd || art.image);
   const series = getArtworkSeries(art);
   const seriesTag = series ? `<span class="catalog-tag is-series">Series · ${escapeHtml(series.total || 0)} ${series.id === "charjon" ? "pieces" : "works"}</span>` : "";
   const year = art.year ? `<span class="catalog-meta-year">${escapeHtml(art.year)}</span>` : "";
@@ -588,7 +596,7 @@ function renderDialogStage(art) {
   const stage = $("[data-dialog-stage]");
   const thumbs = $("[data-dialog-thumbs]");
   if (!stage || !thumbs) return;
-  stage.innerHTML = `<img src="${escapeHtml(active.src)}" alt="${escapeHtml(active.alt || art.alt || art.title)}" />`;
+  stage.innerHTML = `<img src="${escapeHtml(rootAsset(active.src))}" alt="${escapeHtml(active.alt || art.alt || art.title)}" />`;
   const labeled = Boolean(art.illustrationCredit);
   thumbs.classList.toggle("has-labeled-thumbs", labeled);
   if (images.length <= 1) {
@@ -599,7 +607,7 @@ function renderDialogStage(art) {
       .map(
         (img, i) =>
           `<button type="button" data-thumb="${i}" aria-pressed="${i === state.activeImageIndex}" aria-label="Show ${escapeHtml(img.caption || `image ${i + 1}`)}">
-             <img src="${escapeHtml(img.thumb || img.src)}" alt="" />
+             <img src="${escapeHtml(rootAsset(img.thumb || img.src))}" alt="" />
              ${labeled ? `<span>${escapeHtml(img.caption || `Image ${i + 1}`)}</span>` : ""}
            </button>`
       )
@@ -645,12 +653,12 @@ function openArtwork(id, options = {}) {
   state.activeArtworkId = id;
   state.activeImageIndex = 0;
   if (updateHash) {
-    const parentHash = related && state.modalNavigation?.parentHash ? state.modalNavigation.parentHash : state.activeRoute === "work" ? `#/works/${state.activeCategory}` : (window.location.hash || "#/");
+    const parentHash = related && state.modalNavigation?.parentHash ? state.modalNavigation.parentHash : state.activeRoute === "work" ? `/works/${state.activeCategory}` : (window.location.pathname || "/");
     const contextCategory = state.activeRoute === "work" ? state.activeCategory : "all";
-    const detailHash = `#/works/${contextCategory}/art/${encodeURIComponent(id)}`;
+    const detailHash = `/works/${contextCategory}/art/${encodeURIComponent(id)}`;
     const replacingDetail = related && Boolean(parseRoute().artworkId);
     const remainsInAppHistory = related ? Boolean(state.modalNavigation?.openedInApp) : true;
-    setHash(detailHash, replacingDetail ? "replaceState" : "pushState", {
+    setRouteUrl(detailHash, replacingDetail ? "replaceState" : "pushState", {
       maArtworkOpen: remainsInAppHistory,
       maParentHash: parentHash,
       maOpener: opener?.dataset?.artId || null,
@@ -660,7 +668,7 @@ function openArtwork(id, options = {}) {
   } else {
     state.modalNavigation = {
       openedInApp,
-      parentHash: options.parentHash || (openedInApp ? history.state?.maParentHash || (state.activeRoute === "work" ? `#/works/${state.activeCategory}` : "#/works/all") : "#/works/all"),
+      parentHash: options.parentHash || (openedInApp ? history.state?.maParentHash || (state.activeRoute === "work" ? `/works/${state.activeCategory}` : "/works/all") : "/works/all"),
       opener: null,
     };
   }
@@ -780,8 +788,8 @@ function setupDialog() {
       history.back();
       return;
     }
-    const parentHash = navigation?.parentHash || "#/works/all";
-    setHash(parentHash, "replaceState", { maArtworkOpen: false });
+    const parentHash = navigation?.parentHash || "/works/all";
+    setRouteUrl(parentHash, "replaceState", { maArtworkOpen: false });
     closeDialogUI();
     showRoute();
     focusGalleryHeading();
