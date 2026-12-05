@@ -1030,8 +1030,8 @@
       "id": "ma005a-sculpture-01",
       "title": "Untitled",
       "collection": "Ceramics & Sculpture",
-      "image": "assets/artwork/ma005a-sculpture-01.jpg",
-      "imageMd": "assets/artwork/ma005a-sculpture-01-md.jpg",
+      "image": "assets/artwork/ma020-sculpture-01-v1.png",
+      "imageMd": "assets/artwork/ma020-sculpture-01-v1.png",
       "alt": "Low rounded black ridged bowl. Studio photograph on a light neutral background; complete object visible.",
       "aspectRatio": "1 / 1",
       "featured": false,
@@ -1040,7 +1040,7 @@
       ],
       "images": [
         {
-          "src": "assets/artwork/ma005a-sculpture-01.jpg",
+          "src": "assets/artwork/ma020-sculpture-01-v1.png",
           "alt": "Low rounded black ridged bowl. Studio photograph on a light neutral background; complete object visible.",
           "caption": "Full view"
         }
@@ -1050,8 +1050,8 @@
       "id": "ma005a-sculpture-02",
       "title": "Untitled",
       "collection": "Ceramics & Sculpture",
-      "image": "assets/artwork/ma005a-sculpture-02.jpg",
-      "imageMd": "assets/artwork/ma005a-sculpture-02-md.jpg",
+      "image": "assets/artwork/ma020-sculpture-02-v1.jpg",
+      "imageMd": "assets/artwork/ma020-sculpture-02-v1.jpg",
       "alt": "Pale fluted bowl. Studio photograph on a light neutral background; complete object visible.",
       "aspectRatio": "1 / 1",
       "featured": false,
@@ -1060,7 +1060,7 @@
       ],
       "images": [
         {
-          "src": "assets/artwork/ma005a-sculpture-02.jpg",
+          "src": "assets/artwork/ma020-sculpture-02-v1.jpg",
           "alt": "Pale fluted bowl. Studio photograph on a light neutral background; complete object visible.",
           "caption": "Full view"
         }
@@ -1070,8 +1070,8 @@
       "id": "ma005a-sculpture-03",
       "title": "Little Lady",
       "collection": "Ceramics & Sculpture",
-      "image": "assets/artwork/ma005a-sculpture-03.jpg",
-      "imageMd": "assets/artwork/ma005a-sculpture-03-md.jpg",
+      "image": "assets/artwork/ma020-sculpture-03-v1.jpg",
+      "imageMd": "assets/artwork/ma020-sculpture-03-v1.jpg",
       "alt": "Black-and-pale stacked sculptural vessel. Studio photograph on a light neutral background; complete object visible.",
       "aspectRatio": "1 / 1",
       "featured": false,
@@ -1080,22 +1080,22 @@
       ],
       "images": [
         {
-          "src": "assets/artwork/ma005a-sculpture-03.jpg",
+          "src": "assets/artwork/ma020-sculpture-03-v1.jpg",
           "alt": "Assembled composition of a black-and-pale ceramic work.",
           "caption": "Assembled composition"
         },
         {
-          "src": "assets/artwork/ma005a-sculpture-04.jpg",
+          "src": "assets/artwork/ma020-sculpture-04-v1.jpg",
           "alt": "Middle component of the assembled ceramic work.",
           "caption": "Middle component"
         },
         {
-          "src": "assets/artwork/ma005a-sculpture-05.jpg",
+          "src": "assets/artwork/ma020-sculpture-05-v1.jpg",
           "alt": "Bottom component of the assembled ceramic work.",
           "caption": "Bottom component"
         },
         {
-          "src": "assets/artwork/ma005a-sculpture-08.jpg",
+          "src": "assets/artwork/ma020-sculpture-08-v1.jpg",
           "alt": "Top component of the assembled ceramic work.",
           "caption": "Top component"
         }
@@ -1108,8 +1108,8 @@
       "id": "ma005a-sculpture-06",
       "title": "Untitled",
       "collection": "Ceramics & Sculpture",
-      "image": "assets/artwork/ma005a-sculpture-06.jpg",
-      "imageMd": "assets/artwork/ma005a-sculpture-06-md.jpg",
+      "image": "assets/artwork/ma020-sculpture-06-v1.jpg",
+      "imageMd": "assets/artwork/ma020-sculpture-06-v1.jpg",
       "alt": "Olive-toned pierced bowl. Studio photograph on a light neutral background; complete object visible.",
       "aspectRatio": "1 / 1",
       "featured": false,
@@ -1118,7 +1118,7 @@
       ],
       "images": [
         {
-          "src": "assets/artwork/ma005a-sculpture-06.jpg",
+          "src": "assets/artwork/ma020-sculpture-06-v1.jpg",
           "alt": "Olive-toned pierced bowl. Studio photograph on a light neutral background; complete object visible.",
           "caption": "Full view"
         }
@@ -1128,8 +1128,8 @@
       "id": "ma005a-sculpture-07",
       "title": "Untitled",
       "collection": "Ceramics & Sculpture",
-      "image": "assets/artwork/ma005a-sculpture-07.jpg",
-      "imageMd": "assets/artwork/ma005a-sculpture-07-md.jpg",
+      "image": "assets/artwork/ma020-sculpture-07-v1.jpg",
+      "imageMd": "assets/artwork/ma020-sculpture-07-v1.jpg",
       "alt": "Dark textured bowl with raised circular details. Studio photograph on a light neutral background; complete object visible.",
       "aspectRatio": "1 / 1",
       "featured": false,
@@ -1138,7 +1138,7 @@
       ],
       "images": [
         {
-          "src": "assets/artwork/ma005a-sculpture-07.jpg",
+          "src": "assets/artwork/ma020-sculpture-07-v1.jpg",
           "alt": "Dark textured bowl with raised circular details. Studio photograph on a light neutral background; complete object visible.",
           "caption": "Full view"
         }
