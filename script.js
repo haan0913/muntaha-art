@@ -460,8 +460,23 @@ function cancelPreviewTimer() {
 function setupWorksPreview() {
   const rail = $(".works-rail");
   if (!rail) return;
+  const desktop = matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
+  const wide = matchMedia("(min-width: 901px)");
+  const resizeCanvas = () => {
+    if (!wide.matches || !rail.clientWidth) return;
+    const style = getComputedStyle(rail);
+    const growth = parseFloat(style.getPropertyValue("--reveal-grow")) || 2.35;
+    const gap = parseFloat(style.columnGap) || 0;
+    const count = rail.querySelectorAll(".works-tile").length;
+    if (!count) return;
+    const available = Math.max(0, rail.clientWidth - gap * (count - 1));
+    rail.style.setProperty("--expanded-width", (available * growth / (growth + count - 1)) + "px");
+  };
   rail.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (event.pointerType !== "mouse" || !desktop.matches) return;
+    const previous = state.previewPointer;
+    // Ignore pointer events caused by moving panel boundaries under a stationary mouse.
+    if (previous && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 2) return;
     state.previewPointer = { x: event.clientX, y: event.clientY };
     const tile = event.target.closest(".works-tile");
     if (!tile || tile.classList.contains("is-preview")) { cancelPreviewTimer(); return; }
@@ -474,18 +489,23 @@ function setupWorksPreview() {
       if (state.previewTarget === target && point && document.elementFromPoint(point.x, point.y)?.closest(".works-tile") === target) setPreview(target);
       state.previewTimer = null;
       state.previewTarget = null;
-    }, 100);
+    }, 75);
   });
   const resetPreview = () => {
     cancelPreviewTimer();
     state.previewPointer = null;
     setPreview(null);
   };
+  resizeCanvas();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(resizeCanvas).observe(rail);
+  window.addEventListener("resize", resizeCanvas);
+  desktop.addEventListener("change", resetPreview);
+  wide.addEventListener("change", () => { resetPreview(); resizeCanvas(); });
   rail.addEventListener("pointerleave", resetPreview);
   rail.addEventListener("pointercancel", resetPreview);
   rail.addEventListener("focusin", (event) => {
     const tile = event.target.closest(".works-tile");
-    if (tile && tile.matches(":focus-visible")) { cancelPreviewTimer(); setPreview(tile); }
+    if (wide.matches && tile && tile.matches(":focus-visible")) { cancelPreviewTimer(); setPreview(tile); }
   });
   rail.addEventListener("focusout", (event) => {
     if (!rail.contains(event.relatedTarget)) resetPreview();
