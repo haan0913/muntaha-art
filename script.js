@@ -664,7 +664,7 @@ function openArtwork(id, options = {}) {
     };
   }
 
-  const metaRows = [["Year", art.year], ["Medium", art.medium], ["Dimensions", art.dimensions]]
+  const metaRows = [["Year", art.year], ["Medium", art.medium], ["Dimensions", art.dimensions], ["Technique", art.technique], ["Project", art.project]]
     .filter(([, value]) => value)
     .map(([label, value]) => `<div class="dialog-meta-row"><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`)
     .join("");

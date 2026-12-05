@@ -1029,6 +1029,304 @@
         "label": "View original source — State Library of Pennsylvania, Internet Archive"
       },
       "thesis": "What makes an otherwise familiar image feel unsettling? In this interpretation of The Eleventh Hour, I transformed the same illustration used in my romance and mystery book covers into a design that evokes fear, discomfort, and psychological tension. Through deliberate changes in typography, color, contrast, and composition, I explored how visual elements can shift the emotional meaning of an image. This project demonstrates how a single illustration can be reimagined across different genres, creating entirely different experiences without changing its original subject."
+    },
+    {
+      "id": "ma005a-sculpture-01",
+      "title": "Untitled",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-01.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-01-md.jpg",
+      "alt": "Low rounded black ridged bowl. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-01.jpg",
+          "alt": "Low rounded black ridged bowl. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-02",
+      "title": "Untitled",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-02.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-02-md.jpg",
+      "alt": "Pale fluted bowl. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-02.jpg",
+          "alt": "Pale fluted bowl. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-03",
+      "title": "Little Lady",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-03.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-03-md.jpg",
+      "alt": "Black-and-pale stacked sculptural vessel. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-03.jpg",
+          "alt": "Assembled composition of a black-and-pale ceramic work.",
+          "caption": "Assembled composition"
+        },
+        {
+          "src": "assets/artwork/ma005a-sculpture-04.jpg",
+          "alt": "Middle component of the assembled ceramic work.",
+          "caption": "Middle component"
+        },
+        {
+          "src": "assets/artwork/ma005a-sculpture-05.jpg",
+          "alt": "Bottom component of the assembled ceramic work.",
+          "caption": "Bottom component"
+        },
+        {
+          "src": "assets/artwork/ma005a-sculpture-08.jpg",
+          "alt": "Top component of the assembled ceramic work.",
+          "caption": "Top component"
+        }
+      ],
+      "medium": "White Clay",
+      "technique": "Coil and slab",
+      "project": "Stacking Project"
+    },
+    {
+      "id": "ma005a-sculpture-06",
+      "title": "Untitled",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-06.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-06-md.jpg",
+      "alt": "Olive-toned pierced bowl. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-06.jpg",
+          "alt": "Olive-toned pierced bowl. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma005a-sculpture-07",
+      "title": "Untitled",
+      "collection": "Ceramics & Sculpture",
+      "image": "assets/artwork/ma005a-sculpture-07.jpg",
+      "imageMd": "assets/artwork/ma005a-sculpture-07-md.jpg",
+      "alt": "Dark textured bowl with raised circular details. Studio photograph on a light neutral background; complete object visible.",
+      "aspectRatio": "1 / 1",
+      "featured": false,
+      "tags": [
+        "sculpture"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma005a-sculpture-07.jpg",
+          "alt": "Dark textured bowl with raised circular details. Studio photograph on a light neutral background; complete object visible.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-monochrome-still-life",
+      "title": "Untitled",
+      "collection": "Paintings",
+      "image": "assets/artwork/ma011-monochrome-still-life.jpg",
+      "imageMd": "assets/artwork/ma011-monochrome-still-life-md.jpg",
+      "alt": "Monochrome painting of a lantern, an ear cast, grapes and geometric forms.",
+      "aspectRatio": "1492 / 2000",
+      "featured": false,
+      "tags": [
+        "painting"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-monochrome-still-life.jpg",
+          "alt": "Monochrome painting of a lantern, an ear cast, grapes and geometric forms.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-1900",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-1900.jpg",
+      "imageMd": "assets/artwork/ma011-photography-1900-md.jpg",
+      "alt": "Black-and-white photograph of an interior with stools and pendant lamps.",
+      "aspectRatio": "2000 / 1333",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-1900.jpg",
+          "alt": "Black-and-white photograph of an interior with stools and pendant lamps.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-1726",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-1726.jpg",
+      "imageMd": "assets/artwork/ma011-photography-1726-md.jpg",
+      "alt": "Photograph of a seated person holding a red flower.",
+      "aspectRatio": "2000 / 1127",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-1726.jpg",
+          "alt": "Photograph of a seated person holding a red flower.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-1651-recovered",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-1651-recovered.jpg",
+      "imageMd": "assets/artwork/ma011-photography-1651-recovered-md.jpg",
+      "alt": "Photograph of the Little Island waterfront.",
+      "aspectRatio": "2000 / 1333",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-1651-recovered.jpg",
+          "alt": "Photograph of the Little Island waterfront.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-1793",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-1793.jpg",
+      "imageMd": "assets/artwork/ma011-photography-1793-md.jpg",
+      "alt": "Photograph of a person holding a flower in front of illuminated wine barrels.",
+      "aspectRatio": "2000 / 1000",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-1793.jpg",
+          "alt": "Photograph of a person holding a flower in front of illuminated wine barrels.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-2301-2-2",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-2301-2-2.jpg",
+      "imageMd": "assets/artwork/ma011-photography-2301-2-2-md.jpg",
+      "alt": "Photograph of a museum facade and fountain with a backpack in the foreground.",
+      "aspectRatio": "667 / 1000",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-2301-2-2.jpg",
+          "alt": "Photograph of a museum facade and fountain with a backpack in the foreground.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-1929",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-1929.jpg",
+      "imageMd": "assets/artwork/ma011-photography-1929-md.jpg",
+      "alt": "Photograph of a restaurant window reflection and blue tables.",
+      "aspectRatio": "1559 / 2000",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-1929.jpg",
+          "alt": "Photograph of a restaurant window reflection and blue tables.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-2425",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-2425.jpg",
+      "imageMd": "assets/artwork/ma011-photography-2425-md.jpg",
+      "alt": "Photograph of a jewelry display.",
+      "aspectRatio": "2000 / 1333",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-2425.jpg",
+          "alt": "Photograph of a jewelry display.",
+          "caption": "Full view"
+        }
+      ]
+    },
+    {
+      "id": "ma011-photography-1600",
+      "title": "Untitled",
+      "collection": "Photography",
+      "image": "assets/artwork/ma011-photography-1600.jpg",
+      "imageMd": "assets/artwork/ma011-photography-1600-md.jpg",
+      "alt": "Photograph of a bronze sculpture against a blue sky.",
+      "aspectRatio": "2000 / 1333",
+      "featured": false,
+      "tags": [
+        "photography"
+      ],
+      "images": [
+        {
+          "src": "assets/artwork/ma011-photography-1600.jpg",
+          "alt": "Photograph of a bronze sculpture against a blue sky.",
+          "caption": "Full view"
+        }
+      ]
     }
   ]
 }
