@@ -4,12 +4,13 @@
     "title": "Muntaha",
     "domain": "muntaha.art",
     "url": "https://muntaha.art",
-    "description": "Muntaha Rahman (Moon) — painter and photographer working in oil and light. Originals and prints by inquiry."
+    "description": "Muntaha Rahman (Moon) — New York artist working in painting, photography, graphic design and ceramics. Originals and prints by inquiry."
   },
   "landing": {
-    "featuredArtworkId": "speakeasy",
+    "featuredArtworkId": "for-them-from-me",
     "instagramLabel": "@muntahasworkofart",
-    "instagramUrl": "https://www.instagram.com/muntahasworkofart/"
+    "instagramUrl": "https://www.instagram.com/muntahasworkofart/",
+    "heroMode": "portrait"
   },
   "about": {
     "title": "About",
@@ -19,7 +20,7 @@
     "facts": [
       {
         "label": "Practice",
-        "value": "Painter, Photographer"
+        "value": "Painting, Photography, Graphic Design, Ceramics"
       },
       {
         "label": "Education",
