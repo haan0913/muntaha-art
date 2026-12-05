@@ -76,7 +76,8 @@ function parseRoute() {
   const parts = raw ? raw.split("/").filter(Boolean) : [];
   if (!parts.length || ["top", "about"].includes(parts[0])) return { view: "home", canonical: "#/" };
   const first = parts[0];
-  if (first === "diary" || first === "contact") {
+  if (first === "diary") return { view: "home", canonical: "#/" };
+  if (first === "contact") {
     return parts.length === 1 ? { view: first, canonical: `#/${first}` } : { view: first, canonical: `#/${first}`, notice: "That address is incomplete; showing this page instead." };
   }
   if (first === "shop") return { view: "work", category: "all", canonical: "#/works/all", legacy: true };
@@ -334,6 +335,8 @@ function applySiteContent() {
 
 function applyHero() {
   const featuredId = state.site?.landing?.featuredArtworkId;
+  const about = state.site?.about;
+  const portrait = state.site?.landing?.heroMode === "portrait" && about?.portraitImage;
   const art =
     state.artworks.find((a) => a.id === featuredId) ||
     state.artworks.find((a) => a.featured) ||
@@ -341,14 +344,16 @@ function applyHero() {
   if (!art) return;
   const img = $("[data-hero-img]");
   if (img) {
-    img.style.aspectRatio = art.aspectRatio || "auto";
-    img.src = art.image;
-    img.alt = art.alt || art.title;
+    img.style.aspectRatio = portrait ? "auto" : (art.aspectRatio || "auto");
+    img.src = portrait ? about.portraitImage : art.image;
+    img.alt = portrait ? (about.portraitAlt || "Artist at a gallery exhibition") : (art.alt || art.title);
   }
   const title = $("[data-hero-title]");
-  if (title) title.textContent = art.title;
+  if (title) title.textContent = portrait ? state.site.site.artistName : art.title;
+  const eyebrow = $("[data-hero-eyebrow]");
+  if (eyebrow) eyebrow.textContent = portrait ? "Artist" : "Featured";
   const meta = $("[data-hero-meta]");
-  if (meta) meta.textContent = `${art.year} · ${art.medium} · ${art.dimensions}`;
+  if (meta) meta.textContent = portrait ? `With ${art.title}` : [art.year, art.medium, art.dimensions].filter(Boolean).join(" · ");
   const cta = $("[data-hero-cta]");
   if (cta) {
     // Always open the artwork modal — predictable UX. Keep href as fallback.
@@ -426,8 +431,6 @@ function updateGalleryNavigation(category) {
   const items = artworksForCategory(category);
   const heading = $("#gallery-title");
   if (heading) heading.textContent = label;
-  const count = $("[data-gallery-count]");
-  if (count) count.textContent = `${items.length} ${items.length === 1 ? "work" : "works"}`;
   $$("[data-gallery-category]").forEach((link) => {
     const active = link.dataset.galleryCategory === category;
     if (active) link.setAttribute("aria-current", "page");
@@ -538,13 +541,15 @@ function renderWorkGrid(category = state.activeCategory) {
 
 /* ---------- Modal: artwork details (inquiry only — print sales paused) ---------- */
 function buildShopBlock(art) {
+  const inquiryTitle = [art.title, art.year ? `(${art.year})` : ""].filter(Boolean).join(" ");
+  const inquiryDetails = [art.medium, art.dimensions].filter(Boolean).join(" — ");
   const inquireOriginalHref = mailtoUrl({
     subject: `Original artwork inquiry: ${art.title}`,
-    body: `Hi Muntaha,\n\nI'm interested in the original work:\n• ${art.title} (${art.year})\n• ${art.medium} — ${art.dimensions}\n\nPlease send details.\n\nThanks,`,
+    body: `Hi Muntaha,\n\nI'm interested in the original work:\n• ${inquiryTitle}${inquiryDetails ? `\n• ${inquiryDetails}` : ""}\n\nPlease send details.\n\nThanks,`,
   });
   const inquirePrintHref = mailtoUrl({
     subject: `Print inquiry: ${art.title}`,
-    body: `Hi Muntaha,\n\nI'd like to be in touch about a print of:\n• ${art.title} (${art.year})\n\nPlease let me know when prints become available, and any sizing/pricing details you can share now.\n\nThanks,`,
+    body: `Hi Muntaha,\n\nI'd like to be in touch about a print of:\n• ${inquiryTitle}\n\nPlease let me know when prints become available, and any sizing/pricing details you can share now.\n\nThanks,`,
   });
 
   const originalRow =
@@ -854,7 +859,7 @@ async function init() {
   } catch (err) {
     document.body.insertAdjacentHTML(
       "afterbegin",
-      `<div class="error-box"><strong>Content loading issue.</strong><br>${escapeHtml(err.message)}<br>Run the site through a local server (start-preview.ps1) instead of opening index.html directly.</div>`
+      `<div class="error-box" role="alert"><strong>Unable to load the portfolio.</strong><br>Please refresh the page and try again. If the problem continues, <a href="mailto:muntaharaiba@gmail.com">contact the artist</a>.</div>`
     );
     console.error(err);
   }
