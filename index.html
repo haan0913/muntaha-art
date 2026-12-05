@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Muntaha</title>
-    <meta name="description" content="Muntaha Rahman (Moon) — New York artist working in painting, photography, graphic design and ceramics. Originals and prints by inquiry." />
+    <meta name="description" content="Muntaha Rahman (Moon) — New York artist working in painting, photography, graphic design and ceramics. Original artwork by inquiry." />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="Muntaha" />
-    <meta property="og:description" content="Muntaha Rahman (Moon) — New York artist working in painting, photography, graphic design and ceramics. Originals and prints by inquiry." />
+    <meta property="og:description" content="Muntaha Rahman (Moon) — New York artist working in painting, photography, graphic design and ceramics. Original artwork by inquiry." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://muntaha.art" />
     <meta property="og:image" content="https://muntaha.art/assets/brand/muntaha-preview.png" />
@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='26' font-family='Georgia,serif' font-size='30' font-style='italic' font-weight='700' fill='%23a6232a' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=25" />
+    <link rel="stylesheet" href="styles.css?v=26" />
     <script type="application/ld+json" id="structured-data">
       {"@context":"https://schema.org","@type":"Person","name":"Muntaha Rahman","url":"https://muntaha.art","jobTitle":"Artist"}
     </script>
@@ -61,7 +61,6 @@
               <h1 class="wordmark">
                 Muntaha Rahman <em>(Moon)</em>
               </h1>
-              <p class="eyebrow" style="margin-top: 1.25rem;">Painting · Photography · Graphic Design · Ceramics · New York</p>
             </div>
             <div class="about-copy">
               <p data-about-copy>—</p>
@@ -77,23 +76,6 @@
             </div>
           </section>
 
-          <section class="browse-band" aria-labelledby="browse-title">
-            <div class="browse-head">
-              <h2 id="browse-title">Browse the studio.</h2>
-            </div>
-            <div class="browse-grid browse-grid-two">
-              <a class="browse-card" href="/works">
-                <span class="num">01</span>
-                <strong>Works</strong>
-                <span class="tag">Paintings · photography · ceramics · graphic design · works on paper</span>
-              </a>
-              <a class="browse-card" href="/contact">
-                <span class="num">02</span>
-                <strong>Contact</strong>
-                <span class="tag">Originals · commissions · press</span>
-              </a>
-            </div>
-          </section>
         </div>
       </section>
 
@@ -104,7 +86,6 @@
           <section class="works-landing" data-works-landing aria-labelledby="work-title" hidden>
             <header class="works-heading">
               <h1 id="work-title">Works</h1>
-              <p class="lede">Explore the work by medium and discipline.</p>
             </header>
             <div class="works-landing-links">
               <a class="works-all-link" href="/works/all">View all works <span aria-hidden="true">→</span></a>
@@ -183,7 +164,7 @@
               <label>Inquiry type
                 <select name="type">
                   <option>Original artwork inquiry</option>
-                  <option>Print inquiry (notify when available)</option>
+                  <option data-print-inquiry hidden disabled>Print inquiry (notify when available)</option>
                   <option>Commission request</option>
                   <option>Gallery / press / grant</option>
                   <option>General note</option>
@@ -212,6 +193,6 @@
       <div id="dialog-content"></div>
     </dialog>
 
-    <script src="script.js?v=27" defer></script>
+    <script src="script.js?v=28" defer></script>
   </body>
 </html>
