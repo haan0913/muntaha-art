@@ -378,7 +378,12 @@ function artworksForCategory(slug) {
   const category = CATEGORY_BY_SLUG.get(slug);
   if (!category) return [];
   const matches = new Set(category.tags.map(normalizeTag));
-  return state.artworks.filter((art) => (art.tags || []).some((tag) => matches.has(normalizeTag(tag))));
+  const items = state.artworks.filter((art) => (art.tags || []).some((tag) => matches.has(normalizeTag(tag))));
+  if (slug === "sculpture") {
+    const featured = items.findIndex((art) => art.id === "ma005a-sculpture-03");
+    if (featured > 0) items.unshift(items.splice(featured, 1)[0]);
+  }
+  return items;
 }
 
 function setNotice(message) {
