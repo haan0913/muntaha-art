@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='26' font-family='Georgia,serif' font-size='30' font-style='italic' font-weight='700' fill='%23a6232a' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=24" />
+    <link rel="stylesheet" href="styles.css?v=25" />
     <script type="application/ld+json" id="structured-data">
       {"@context":"https://schema.org","@type":"Person","name":"Muntaha Rahman","url":"https://muntaha.art","jobTitle":"Artist"}
     </script>
@@ -32,11 +32,11 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
         <span aria-hidden="true">☰</span>
       </button>
-      <a class="brand" href="#/" data-route-link="home" aria-label="Muntaha — home"><em>Muntaha</em></a>
+      <a class="brand" href="/" data-route-link="home" aria-label="Muntaha — home"><em>Muntaha</em></a>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <a href="#/" data-route-link="home" data-mobile-only>Home</a>
-        <a href="#/works" data-route-link="work">Works</a>
-        <a href="#/contact" data-route-link="contact">Contact</a>
+        <a href="/" data-route-link="home" data-mobile-only>Home</a>
+        <a href="/works" data-route-link="work">Works</a>
+        <a href="/contact" data-route-link="contact">Contact</a>
       </nav>
     </header>
 
@@ -45,14 +45,14 @@
       <section class="view" data-view="home" aria-labelledby="home-title">
         <div class="shell">
           <figure class="hero" id="home-hero">
-            <img class="hero-figure-img" data-hero-img src="assets/artwork/muntaha-portrait-gallery.jpg" alt="Artist beside For Them, From Me at a gallery exhibition" loading="eager" />
+            <img class="hero-figure-img" data-hero-img src="/assets/artwork/muntaha-portrait-gallery.jpg" alt="Artist beside For Them, From Me at a gallery exhibition" loading="eager" />
             <figcaption class="hero-caption">
               <div class="hero-caption-meta">
                 <p class="eyebrow" data-hero-eyebrow>Artist</p>
                 <h2 class="hero-caption-title" id="home-title" data-hero-title>—</h2>
                 <span data-hero-meta>—</span>
               </div>
-              <a class="hero-caption-cta" href="#/works/all" data-hero-cta>View artwork →</a>
+              <a class="hero-caption-cta" href="/works/all" data-hero-cta>View artwork →</a>
             </figcaption>
           </figure>
 
@@ -82,12 +82,12 @@
               <h2 id="browse-title">Browse the studio.</h2>
             </div>
             <div class="browse-grid browse-grid-two">
-              <a class="browse-card" href="#/works">
+              <a class="browse-card" href="/works">
                 <span class="num">01</span>
                 <strong>Works</strong>
                 <span class="tag">Paintings · photography · ceramics · graphic design · works on paper</span>
               </a>
-              <a class="browse-card" href="#/contact">
+              <a class="browse-card" href="/contact">
                 <span class="num">02</span>
                 <strong>Contact</strong>
                 <span class="tag">Originals · commissions · press</span>
@@ -107,31 +107,30 @@
               <p class="lede">Explore the work by medium and discipline.</p>
             </header>
             <div class="works-landing-links">
-              <a class="works-all-link" href="#/works/all">View all works <span aria-hidden="true">→</span></a>
-              <p class="works-hint" data-works-hint>Hover or focus to preview · Select to enter</p>
+              <a class="works-all-link" href="/works/all">View all works <span aria-hidden="true">→</span></a>
             </div>
             <nav class="works-rail" aria-label="Browse works by category">
-              <a class="works-tile" href="#/works/paintings" data-category-slug="paintings" data-artwork-id="speakeasy">
+              <a class="works-tile" href="/works/paintings" data-category-slug="paintings" data-artwork-id="speakeasy">
                 <span class="works-tile-image" data-tile-image></span>
                 <span class="works-tile-title"><span>Paintings</span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
                 <span class="works-tile-art-title" data-tile-art-title></span>
               </a>
-              <a class="works-tile" href="#/works/photography" data-category-slug="photography" data-artwork-id="spark-my-heart">
+              <a class="works-tile" href="/works/photography" data-category-slug="photography" data-artwork-id="spark-my-heart">
                 <span class="works-tile-image" data-tile-image></span>
                 <span class="works-tile-title"><span>Photography</span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
                 <span class="works-tile-art-title" data-tile-art-title></span>
               </a>
-              <a class="works-tile is-empty" href="#/works/sculpture" data-category-slug="sculpture">
+              <a class="works-tile is-empty" href="/works/sculpture" data-category-slug="sculpture">
                 <span class="works-tile-image" data-tile-image><span class="works-empty-title">Forthcoming</span></span>
                 <span class="works-tile-title"><span>Ceramics &amp; Sculpture</span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
                 <span class="works-tile-art-title" data-tile-art-title>Collection in preparation</span>
               </a>
-              <a class="works-tile" href="#/works/design" data-category-slug="design" data-artwork-id="buldak-spicy-ramen">
+              <a class="works-tile" href="/works/design" data-category-slug="design" data-artwork-id="buldak-spicy-ramen">
                 <span class="works-tile-image" data-tile-image></span>
                 <span class="works-tile-title"><span>Graphic Design</span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
                 <span class="works-tile-art-title" data-tile-art-title></span>
               </a>
-              <a class="works-tile" href="#/works/paper" data-category-slug="paper" data-artwork-id="untitled-gouache">
+              <a class="works-tile" href="/works/paper" data-category-slug="paper" data-artwork-id="untitled-gouache">
                 <span class="works-tile-image" data-tile-image></span>
                 <span class="works-tile-title"><span>Drawing &amp; Gouache</span><span class="works-tile-arrow" aria-hidden="true">↗</span></span>
                 <span class="works-tile-art-title" data-tile-art-title></span>
@@ -140,16 +139,16 @@
           </section>
           <section class="works-gallery" data-works-gallery hidden aria-labelledby="gallery-title">
             <header class="page-heading works-gallery-heading">
-              <div><p class="eyebrow"><a href="#/works">Works</a></p><h1 id="gallery-title">All works</h1></div>
+              <div><p class="eyebrow"><a href="/works">Works</a></p><h1 id="gallery-title">All works</h1></div>
             </header>
             <nav class="category-nav" aria-label="Work categories">
-              <a href="#/works">Categories</a>
-              <a href="#/works/all" data-gallery-category="all">All works</a>
-              <a href="#/works/paintings" data-gallery-category="paintings">Paintings</a>
-              <a href="#/works/photography" data-gallery-category="photography">Photography</a>
-              <a href="#/works/sculpture" data-gallery-category="sculpture">Ceramics &amp; Sculpture</a>
-              <a href="#/works/design" data-gallery-category="design">Graphic Design</a>
-              <a href="#/works/paper" data-gallery-category="paper">Drawing &amp; Gouache</a>
+              <a href="/works">Categories</a>
+              <a href="/works/all" data-gallery-category="all">All works</a>
+              <a href="/works/paintings" data-gallery-category="paintings">Paintings</a>
+              <a href="/works/photography" data-gallery-category="photography">Photography</a>
+              <a href="/works/sculpture" data-gallery-category="sculpture">Ceramics &amp; Sculpture</a>
+              <a href="/works/design" data-gallery-category="design">Graphic Design</a>
+              <a href="/works/paper" data-gallery-category="paper">Drawing &amp; Gouache</a>
             </nav>
             <div class="works-empty-gallery" data-empty-gallery hidden>
               <h2>Works forthcoming</h2><p>No artwork published in this category yet.</p>
@@ -204,7 +203,7 @@
     <footer class="site-footer">
       <p>© <span id="year"></span> <span class="footer-mark">Muntaha Rahman</span></p>
       <p>
-        <a href="#/">Home</a> · <a href="#/works">Works</a> · <a href="#/contact">Contact</a>
+        <a href="/">Home</a> · <a href="/works">Works</a> · <a href="/contact">Contact</a>
       </p>
     </footer>
 
@@ -213,6 +212,6 @@
       <div id="dialog-content"></div>
     </dialog>
 
-    <script src="script.js?v=26" defer></script>
+    <script src="script.js?v=27" defer></script>
   </body>
 </html>
