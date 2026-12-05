@@ -24,3 +24,12 @@
 
 /artwork/*
   Cache-Control: no-store
+
+/works
+  Cache-Control: no-store
+
+/works/*
+  Cache-Control: no-store
+
+/contact
+  Cache-Control: no-store
