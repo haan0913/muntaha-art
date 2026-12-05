@@ -585,7 +585,9 @@ function layoutCatalog() {
   const paddingBottom = parseFloat(style.paddingBottom) || 0;
   const paddingLeft = parseFloat(style.paddingLeft) || 0;
   const paddingRight = parseFloat(style.paddingRight) || 0;
-  if (columns === 1 || !cards.length) {
+  // Small curated galleries use ordinary left-to-right rows.
+  const useMasonry = ["paintings", "photography", "all"].includes(state.activeCategory);
+  if (!useMasonry || columns === 1 || !cards.length) {
     grid.classList.remove("is-masonry");
     grid.style.removeProperty("height");
     cards.forEach((card) => {
