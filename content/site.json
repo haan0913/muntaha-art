@@ -4,7 +4,7 @@
     "title": "Muntaha",
     "domain": "muntaha.art",
     "url": "https://muntaha.art",
-    "description": "Muntaha Rahman (Moon) — New York artist working in painting, photography, graphic design and ceramics. Originals and prints by inquiry."
+    "description": "Muntaha Rahman (Moon) — New York artist working in painting, photography, graphic design and ceramics. Original artwork by inquiry."
   },
   "landing": {
     "featuredArtworkId": "for-them-from-me",
@@ -46,7 +46,8 @@
     "taxMode": "not-live",
     "shippingRegion": "",
     "originalsPolicy": "Originals are inquiry-only.",
-    "printsPolicy": "Coming soon."
+    "printsPolicy": "Coming soon.",
+    "showPrints": true
   },
   "analytics": {
     "googleMeasurementId": ""
