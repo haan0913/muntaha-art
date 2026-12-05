@@ -153,4 +153,77 @@ for (const file of artworkAllowlist) {
   await cp(path.join(root, "assets", "artwork", file), path.join(out, "assets", "artwork", file));
 }
 
+// Generate public share pages from the published catalog only.
+const htmlEscape = (value) => String(value ?? "")
+  .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+const siteConfig = JSON.parse(await readFile(path.join(out, "content/site.json"), "utf8"));
+const catalog = JSON.parse(await readFile(path.join(out, "content/artworks.json"), "utf8"));
+const artworks = Array.isArray(catalog) ? catalog : catalog.items;
+if (!Array.isArray(artworks)) throw new Error("Invalid artwork catalog");
+const origin = new URL(siteConfig.site.url).origin;
+const artist = siteConfig.site.artistName || "Muntaha Rahman";
+const previewDir = path.join(out, "assets", "share");
+await mkdir(previewDir, { recursive: true });
+const seen = new Set();
+for (const art of artworks) {
+  if (typeof art.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(art.id) || seen.has(art.id)) {
+    throw new Error("Invalid or duplicate artwork share ID: " + art.id);
+  }
+  seen.add(art.id);
+  const title = (art.title || "Untitled") + " — Muntaha";
+  const details = [art.year, art.medium, art.dimensions, art.technique].filter(Boolean).join(" · ");
+  const imageAlt = art.alt || art.title || "Artwork";
+  const description = [details, art.alt || art.collection || "Artwork", "By " + artist + "."].filter(Boolean).join(" — ");
+  const asset = art.imageMd || art.image;
+  if (typeof asset !== "string" || !/^assets\/artwork\/[a-zA-Z0-9_-]+\.jpg$/.test(asset) || !artworkAllowlist.includes(path.basename(asset))) {
+    throw new Error("Invalid or unpublished preview image for " + art.id);
+  }
+  const bytes = await readFile(path.join(out, asset));
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error("Invalid JPEG for " + art.id);
+  const digest = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+  const previewName = art.id + "." + digest + ".jpg";
+  await writeFile(path.join(previewDir, previewName), bytes);
+  const image = origin + "/assets/share/" + previewName;
+  const shareUrl = origin + "/artwork/" + art.id + "/";
+  const target = "/#/works/all/art/" + encodeURIComponent(art.id);
+  const esc = htmlEscape;
+  const page = [
+    "<!doctype html>", '<html lang="en">', "<head>",
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    "<title>" + esc(title) + "</title>",
+    '<meta name="description" content="' + esc(description) + '">',
+    '<link rel="canonical" href="' + esc(shareUrl) + '">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Muntaha">',
+    '<meta property="og:title" content="' + esc(title) + '">',
+    '<meta property="og:description" content="' + esc(description) + '">',
+    '<meta property="og:url" content="' + esc(shareUrl) + '">',
+    '<meta property="og:image" content="' + esc(image) + '">',
+    '<meta property="og:image:secure_url" content="' + esc(image) + '">',
+    '<meta property="og:image:type" content="image/jpeg">',
+    '<meta property="og:image:alt" content="' + esc(imageAlt) + '">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:title" content="' + esc(title) + '">',
+    '<meta name="twitter:description" content="' + esc(description) + '">',
+    '<meta name="twitter:image" content="' + esc(image) + '">',
+    '<meta name="twitter:image:alt" content="' + esc(imageAlt) + '">',
+    '<style>body{margin:2rem auto;padding:0 1.25rem;max-width:45rem;color:#222;font:1rem/1.6 Georgia,serif;background:#fff}img{display:block;max-width:100%;max-height:70vh;width:auto;height:auto}a{color:#a6232a}h1{font-weight:400}</style>',
+    "</head>", "<body><main>",
+    '<p><a href="/">Muntaha</a></p>',
+    "<h1>" + esc(art.title || "Untitled") + "</h1>",
+    '<img src="/assets/share/' + esc(previewName) + '" alt="' + esc(imageAlt) + '">',
+    "<p>" + esc(description) + "</p>",
+    '<p><a id="view-artwork" href="' + esc(target) + '">View artwork in the portfolio</a></p>',
+    "</main>",
+    '<script>window.location.replace(document.getElementById("view-artwork").href);</script>',
+    "</body></html>", ""
+  ].join("\n");
+  const pageDir = path.join(out, "artwork", art.id);
+  await mkdir(pageDir, { recursive: true });
+  await writeFile(path.join(pageDir, "index.html"), page);
+}
+console.log("Generated " + seen.size + " artwork sharing pages.");
+
 console.log(`Cloudflare Pages output ready: ${out}`);
