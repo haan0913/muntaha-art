@@ -344,14 +344,20 @@ main { display: block; }
   border-color: var(--ink);
 }
 
-/* ---------- Work catalog: responsive row-major grid ---------- */
+/* ---------- Work catalog: responsive compact masonry (row-grid fallback) ---------- */
 .catalog {
+  --catalog-columns: 3;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr));
   align-items: start;
   gap: var(--gap-12);
   padding-block: clamp(1rem, 2vw, 1.5rem) clamp(4rem, 8vw, 7rem);
 }
+
+.catalog.is-masonry { position: relative; }
+.catalog.is-masonry > .catalog-card { position: absolute; }
+/* The heading is a programmatic scroll/focus target, not an interactive control. */
+#gallery-title[tabindex="-1"]:focus { outline: none; }
 
 .catalog-card {
   display: block;
@@ -440,11 +446,6 @@ main { display: block; }
   width: max-content;
 }
 .catalog-tag.is-prints { color: var(--accent); border-color: rgba(166,35,42,0.35); }
-.catalog-tag.is-series {
-  color: var(--ink);
-  border-color: var(--ink);
-  background: #fafafa;
-}
 
 /* ---------- Studio Diary (editorial) ---------- */
 .diary {
@@ -913,7 +914,7 @@ main { display: block; }
   .about-band,
   .contact { grid-template-columns: 1fr; gap: 2rem; }
   .page-heading { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 1.25rem; }
-  .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog { --catalog-columns: 2; }
   .diary-entry {
     grid-column: 1 / -1;
     grid-template-columns: 1fr;
@@ -980,7 +981,7 @@ main { display: block; }
   .site-nav a:last-child { border-bottom: 0; }
   .site-nav a::after { display: none; }
 
-  .catalog { grid-template-columns: minmax(0, 1fr); }
+  .catalog { --catalog-columns: 1; }
 
   .hero-caption {
     grid-template-columns: 1fr;
