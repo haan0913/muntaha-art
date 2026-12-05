@@ -47,7 +47,7 @@
     "shippingRegion": "",
     "originalsPolicy": "Originals are inquiry-only.",
     "printsPolicy": "Coming soon.",
-    "showPrints": true
+    "showPrints": false
   },
   "analytics": {
     "googleMeasurementId": ""
