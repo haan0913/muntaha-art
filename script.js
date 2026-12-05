@@ -61,9 +61,7 @@ const mailtoUrl = ({ subject, body }) =>
   `mailto:${encodeURIComponent(studioEmail())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 function artworkUrl(id) {
-  const url = new URL(window.location.href);
-  url.hash = `#/works/all/art/${encodeURIComponent(id)}`;
-  return url.toString();
+  return new URL(`/artwork/${encodeURIComponent(id)}/`, window.location.origin).toString();
 }
 
 /* ---------- Routing ---------- */
