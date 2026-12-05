@@ -391,8 +391,6 @@ function renderWorksLanding() {
     const count = categoryCount(category);
     const artworks = artworksForCategory(category.slug);
     const cover = state.artworks.find((art) => art.id === category.coverId && artworks.some((item) => item.id === art.id)) || artworks[0];
-    const countLabel = count ? `${String(CATEGORIES.indexOf(category) + 1).padStart(2, "0")} / ${count} ${count === 1 ? "work" : "works"}` : `${String(CATEGORIES.indexOf(category) + 1).padStart(2, "0")} / forthcoming`;
-    tile.querySelector("[data-tile-count]").textContent = countLabel;
     tile.classList.toggle("is-empty", count === 0);
     const title = tile.querySelector("[data-tile-art-title]");
     if (title) title.textContent = cover?.title || "Collection in preparation";
