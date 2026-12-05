@@ -134,7 +134,7 @@ function showRoute({ preserveScroll = false } = {}) {
     closeMobileNav();
     requestAnimationFrame(applyReveal);
     state.lastRenderedUrl = window.location.href;
-    if (!preserveScroll && previousRoute?.view !== "work") window.scrollTo({ top: 0, behavior: "instant" });
+    if (!preserveScroll) window.scrollTo({ top: 0, behavior: "instant" });
     return;
   }
   if (route.view === "work") {
@@ -231,6 +231,21 @@ function setupNav() {
   // Close on Escape
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav?.classList.contains("is-open")) closeNav();
+  });
+  // Render ordinary in-site navigation synchronously; hash/history events remain
+  // responsible for address-bar changes and Back/Forward traversal.
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href^="#/"]');
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    const hash = link.getAttribute("href");
+    event.preventDefault();
+    if (window.location.hash !== hash) {
+      const url = new URL(window.location.href);
+      url.hash = hash;
+      history.pushState(null, "", url);
+    }
+    showRoute();
   });
   window.addEventListener("hashchange", () => {
     if (state.lastRenderedUrl !== window.location.href) showRoute();
