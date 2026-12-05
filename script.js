@@ -113,6 +113,8 @@ function closeDialogUI() {
 function showRoute({ preserveScroll = false } = {}) {
   const previousRoute = state.currentRoute;
   let route = parseRoute();
+  // The historical source is now supporting material, not a standalone artwork.
+  if (route.artworkId === "ma005a-the-eleventh-hour-04") route = { view: "work", category: "design", canonical: "#/works/design" };
   if (route.artworkId && state.artworks.length) {
     const art = state.artworks.find((item) => item.id === route.artworkId);
     const matches = art && (route.category === "all" || artworksForCategory(route.category).some((item) => item.id === art.id));
@@ -586,6 +588,8 @@ function renderDialogStage(art) {
   const thumbs = $("[data-dialog-thumbs]");
   if (!stage || !thumbs) return;
   stage.innerHTML = `<img src="${escapeHtml(active.src)}" alt="${escapeHtml(active.alt || art.alt || art.title)}" />`;
+  const labeled = Boolean(art.illustrationCredit);
+  thumbs.classList.toggle("has-labeled-thumbs", labeled);
   if (images.length <= 1) {
     thumbs.style.display = "none";
   } else {
@@ -594,7 +598,8 @@ function renderDialogStage(art) {
       .map(
         (img, i) =>
           `<button type="button" data-thumb="${i}" aria-pressed="${i === state.activeImageIndex}" aria-label="Show ${escapeHtml(img.caption || `image ${i + 1}`)}">
-             <img src="${escapeHtml(img.src)}" alt="" />
+             <img src="${escapeHtml(img.thumb || img.src)}" alt="" />
+             ${labeled ? `<span>${escapeHtml(img.caption || `Image ${i + 1}`)}</span>` : ""}
            </button>`
       )
       .join("");
@@ -602,6 +607,7 @@ function renderDialogStage(art) {
       b.addEventListener("click", () => {
         state.activeImageIndex = Number(b.dataset.thumb);
         renderDialogStage(art);
+        thumbs.querySelector(`[data-thumb="${state.activeImageIndex}"]`)?.focus({ preventScroll: true });
       })
     );
   }
@@ -611,7 +617,7 @@ function buildSeriesNav(art) {
   const series = getArtworkSeries(art);
   if (!series) return "";
   const related = state.artworks
-    .filter((item) => getArtworkSeries(item)?.id === series.id && item.id !== art.id)
+    .filter((item) => getArtworkSeries(item)?.id === series.id && (series.id === "the-eleventh-hour" || item.id !== art.id))
     .sort((a, b) => getArtworkSeries(a).order - getArtworkSeries(b).order);
   if (!related.length) return "";
   return `
@@ -621,7 +627,8 @@ function buildSeriesNav(art) {
         ${related
           .map((item) => {
             const itemSeries = getArtworkSeries(item);
-            const label = itemSeries.id === "charjon" ? String(itemSeries.order) : String(itemSeries.order).padStart(2, "0");
+            const label = itemSeries.label || (itemSeries.id === "charjon" ? String(itemSeries.order) : String(itemSeries.order).padStart(2, "0"));
+            if (item.id === art.id) return `<button type="button" aria-current="true" disabled>${escapeHtml(label)}</button>`;
             return `<button type="button" data-series-art="${escapeHtml(item.id)}" aria-label="Open ${escapeHtml(series.name)} work ${escapeHtml(label)}">${escapeHtml(label)}</button>`;
           })
           .join("")}
@@ -662,8 +669,12 @@ function openArtwork(id, options = {}) {
     .map(([label, value]) => `<div class="dialog-meta-row"><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`)
     .join("");
   const metadata = metaRows ? `<dl class="dialog-meta">${metaRows}</dl>` : "";
-  const statement = art.thesis || art.description;
+  const statement = typeof art.thesis === "string" ? art.thesis.trim() : "";
   const statementBlock = statement ? `<div class="dialog-thesis"><h3>Thesis</h3><p>${escapeHtml(statement)}</p></div>` : "";
+  const projectBlock = art.projectContext ? `<div class="dialog-thesis"><h3>Project</h3><p>${escapeHtml(art.projectContext)}</p></div>` : "";
+  const credit = art.illustrationCredit;
+  const sourceLink = credit?.url?.startsWith("https://") ? `<p><a href="${escapeHtml(credit.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit.label || "View original source")}</a></p>` : "";
+  const creditBlock = credit?.text ? `<section class="dialog-credit"><h3>Illustration credit</h3><p>${escapeHtml(credit.text)}</p>${sourceLink}</section>` : "";
   $("#dialog-content").innerHTML = `
     <div class="dialog-layout">
       <div class="dialog-gallery">
@@ -686,7 +697,9 @@ function openArtwork(id, options = {}) {
         </div>
         ${metadata}
         ${buildSeriesNav(art)}
+        ${projectBlock}
         ${statementBlock}
+        ${creditBlock}
         ${buildShopBlock(art)}
       </div>
     </div>
