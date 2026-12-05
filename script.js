@@ -161,6 +161,7 @@ function showRoute({ preserveScroll = false } = {}) {
     }
     setNotice(route.notice || "");
     updateGalleryNavigation(category);
+    layoutCatalog();
     updateActivePrimaryLinks("work");
     closeMobileNav();
     if (route.artworkId) {
@@ -535,8 +536,6 @@ function buildArtworkCard(art) {
   const ratio = art.aspectRatio || "4 / 5";
   const cls = classifyCard(art);
   const src = rootAsset(art.imageMd || art.image);
-  const series = getArtworkSeries(art);
-  const seriesTag = series ? `<span class="catalog-tag is-series">Series · ${escapeHtml(series.total || 0)} ${series.id === "charjon" ? "pieces" : "works"}</span>` : "";
   const year = art.year ? `<span class="catalog-meta-year">${escapeHtml(art.year)}</span>` : "";
   const details = [art.medium, art.dimensions].filter(Boolean).map(escapeHtml).join(" · ");
   const detailLine = details ? `<span class="catalog-meta-sub">${details}</span>` : "";
@@ -550,11 +549,78 @@ function buildArtworkCard(art) {
         <span class="catalog-meta-title">${escapeHtml(art.title)}</span>
         ${year}
         ${detailLine}
-        ${seriesTag}
         ${printsVisible() && (art.products || []).length ? '<span class="catalog-tag is-prints">Prints — coming soon</span>' : ''}
       </div>
     </button>
   `;
+}
+
+// MA-021: pack each card into the shortest column, in catalog/keyboard order.
+let catalogObserver;
+let catalogFrame = 0;
+function shortestColumnPositions(heights, columns, gap) {
+  const ends = Array(columns).fill(0);
+  const positions = heights.map((height) => {
+    const column = ends.indexOf(Math.min(...ends));
+    const top = ends[column];
+    ends[column] += height + gap;
+    return { column, top };
+  });
+  return { positions, height: heights.length ? Math.max(...ends) - gap : 0 };
+}
+
+function layoutCatalog() {
+  const grid = $("#work-grid");
+  if (!grid || !grid.clientWidth) return;
+  const cards = Array.from(grid.querySelectorAll(".catalog-card"));
+  const style = getComputedStyle(grid);
+  const columns = Math.max(1, Number(style.getPropertyValue("--catalog-columns")) || 1);
+  const gap = parseFloat(style.columnGap) || 0;
+  const paddingTop = parseFloat(style.paddingTop) || 0;
+  const paddingBottom = parseFloat(style.paddingBottom) || 0;
+  const paddingLeft = parseFloat(style.paddingLeft) || 0;
+  const paddingRight = parseFloat(style.paddingRight) || 0;
+  if (columns === 1 || !cards.length) {
+    grid.classList.remove("is-masonry");
+    grid.style.removeProperty("height");
+    cards.forEach((card) => {
+      card.style.removeProperty("width");
+      card.style.removeProperty("left");
+      card.style.removeProperty("top");
+    });
+    return;
+  }
+  const width = (grid.clientWidth - paddingLeft - paddingRight - gap * (columns - 1)) / columns;
+  if (width <= 0) return;
+  // Set widths before measuring natural card heights, including wrapped metadata.
+  grid.classList.add("is-masonry");
+  cards.forEach((card) => { card.style.width = `${width}px`; });
+  const { positions, height } = shortestColumnPositions(cards.map((card) => card.getBoundingClientRect().height), columns, gap);
+  cards.forEach((card, index) => {
+    const { column, top } = positions[index];
+    card.style.left = `${paddingLeft + column * (width + gap)}px`;
+    card.style.top = `${paddingTop + top}px`;
+  });
+  grid.style.height = `${Math.ceil(paddingTop + height + paddingBottom)}px`;
+}
+
+function scheduleCatalogLayout() {
+  if (catalogFrame) return;
+  catalogFrame = requestAnimationFrame(() => {
+    catalogFrame = 0;
+    layoutCatalog();
+  });
+}
+
+function observeCatalog(grid) {
+  catalogObserver?.disconnect();
+  if (typeof ResizeObserver !== "undefined") {
+    catalogObserver = new ResizeObserver(scheduleCatalogLayout);
+    catalogObserver.observe(grid);
+    grid.querySelectorAll(".catalog-card").forEach((card) => catalogObserver.observe(card));
+  }
+  document.fonts?.ready.then(scheduleCatalogLayout);
+  layoutCatalog();
 }
 
 function renderWorkGrid(category = state.activeCategory) {
@@ -562,6 +628,7 @@ function renderWorkGrid(category = state.activeCategory) {
   if (!grid) return;
   const items = artworksForCategory(category);
   grid.innerHTML = items.map(buildArtworkCard).join("");
+  observeCatalog(grid);
   $$("[data-art-id]", grid).forEach((button) => button.addEventListener("click", () => openArtwork(button.dataset.artId, { opener: button })));
   applyReveal();
 }
@@ -868,6 +935,7 @@ function applyReveal() {
 /* ---------- Boot ---------- */
 async function init() {
   setupNav();
+  window.addEventListener("resize", scheduleCatalogLayout, { passive: true });
   setupDialog();
   setupContactForm();
   try {
