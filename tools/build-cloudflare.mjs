@@ -165,6 +165,12 @@ const origin = new URL(siteConfig.site.url).origin;
 const artist = siteConfig.site.artistName || "Muntaha Rahman";
 const previewDir = path.join(out, "assets", "share");
 await mkdir(previewDir, { recursive: true });
+const routeTags = { paintings: ["painting"], photography: ["photography"], sculpture: ["sculpture", "ceramics"], design: ["design", "typography", "graphic design"], paper: ["paper", "drawing", "gouache"] };
+for (const route of ["contact", "works", "works/all", ...Object.keys(routeTags).map(slug => "works/" + slug)]) {
+  const file = path.join(out, route + ".html");
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, index.replace(/<link rel="canonical" href="[^"]*"\s*\/>/, '<link rel="canonical" href="' + origin + "/" + route + '" />'));
+}
 const seen = new Set();
 for (const art of artworks) {
   if (typeof art.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(art.id) || seen.has(art.id)) {
@@ -185,8 +191,8 @@ for (const art of artworks) {
   const previewName = art.id + "." + digest + ".jpg";
   await writeFile(path.join(previewDir, previewName), bytes);
   const image = origin + "/assets/share/" + previewName;
-  const shareUrl = origin + "/artwork/" + art.id + "/";
-  const target = "/#/works/all/art/" + encodeURIComponent(art.id);
+  const shareUrl = origin + "/artwork/" + art.id;
+  const target = "/works/all/art/" + encodeURIComponent(art.id);
   const esc = htmlEscape;
   const page = [
     "<!doctype html>", '<html lang="en">', "<head>",
@@ -220,9 +226,18 @@ for (const art of artworks) {
     '<script>window.location.replace(document.getElementById("view-artwork").href);</script>',
     "</body></html>", ""
   ].join("\n");
-  const pageDir = path.join(out, "artwork", art.id);
+  const pageDir = path.join(out, "artwork");
   await mkdir(pageDir, { recursive: true });
-  await writeFile(path.join(pageDir, "index.html"), page);
+  await writeFile(path.join(pageDir, art.id + ".html"), page);
+  // Real HTML assets for deep links and crawlers; the app opens the same dialog.
+  const artworkRoutes = ["all", ...Object.entries(routeTags).filter(([, tags]) => tags.some(tag => art.tags?.includes(tag))).map(([slug]) => slug)];
+  const previewMeta = page.split("\n").filter(line => /<(?:meta (?:property="og:|name="twitter:|name="description")|link rel="canonical")/.test(line)).join("\n");
+  const artworkShell = index.replace(/^.*<(?:meta (?:property="og:|name="twitter:|name="description")|link rel="canonical").*\r?\n/gm, "").replace("</head>", previewMeta + "\n</head>");
+  for (const category of artworkRoutes) {
+    const dir = path.join(out, "works", category, "art");
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, art.id + ".html"), artworkShell);
+  }
 }
 console.log("Generated " + seen.size + " artwork sharing pages.");
 
