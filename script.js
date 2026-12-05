@@ -58,6 +58,7 @@ async function loadJson(path) {
 }
 
 const studioEmail = () => state.site?.contact?.email || "muntaharaiba@gmail.com";
+const printsVisible = () => state.site?.commerce?.showPrints === true;
 
 const mailtoUrl = ({ subject, body }) =>
   `mailto:${encodeURIComponent(studioEmail())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -290,6 +291,8 @@ function applySiteContent() {
   if (igLabel && landing.instagramLabel) igLabel.textContent = landing.instagramLabel;
 
   // Contact
+  const printOption = $("[data-print-inquiry]");
+  if (printOption) printOption.hidden = printOption.disabled = !printsVisible();
   const noteEl = $("[data-contact-note]");
   if (noteEl) {
     if (contact.note) {
@@ -521,14 +524,14 @@ function buildArtworkCard(art) {
     <button type="button" class="catalog-card ${cls}" data-art-id="${escapeHtml(art.id)}" aria-label="Open ${escapeHtml(art.title)} details">
       <div class="catalog-image-wrap" style="aspect-ratio: ${ratio};">
         <img src="${escapeHtml(src)}" alt="${escapeHtml(art.alt || art.title)}" loading="eager" decoding="async" />
-        <div class="catalog-overlay"><span class="catalog-overlay-text">View →</span></div>
+        <div class="catalog-overlay" aria-hidden="true"></div>
       </div>
       <div class="catalog-meta">
         <span class="catalog-meta-title">${escapeHtml(art.title)}</span>
         ${year}
         ${detailLine}
         ${seriesTag}
-        ${(art.products || []).length ? '<span class="catalog-tag is-prints">Prints — coming soon</span>' : ''}
+        ${printsVisible() && (art.products || []).length ? '<span class="catalog-tag is-prints">Prints — coming soon</span>' : ''}
       </div>
     </button>
   `;
@@ -569,7 +572,7 @@ function buildShopBlock(art) {
          </div>`
       : "";
 
-  const printsRow = (art.products || []).length
+  const printsRow = printsVisible() && (art.products || []).length
     ? `<div class="shop-row">
          <div>
            <div class="shop-row-label">Prints</div>
@@ -819,7 +822,7 @@ function setupContactForm() {
 
 /* ---------- Reveal: structured fade + 8px rise (NO rotation, NO float) ---------- */
 function applyReveal() {
-  const items = $$(".catalog-card, .browse-card, .diary-entry, .about-band > *, .hero-figure");
+  const items = $$(".catalog-card, .diary-entry, .about-band > *, .hero-figure");
   if (!("IntersectionObserver" in window)) {
     items.forEach((it) => it.classList.add("reveal", "is-in"));
     return;

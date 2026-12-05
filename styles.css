@@ -299,62 +299,6 @@ main { display: block; }
 .instagram-chip:hover { background: var(--accent); border-color: var(--accent); }
 .instagram-chip svg { width: 1.1rem; height: 1.1rem; }
 
-/* Section nav cards (Browse) */
-.browse-band {
-  padding-block: clamp(3rem, 6vw, 5rem);
-  border-top: 1px solid var(--line);
-}
-.browse-head {
-  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-}
-.browse-head h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 300;
-}
-.browse-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap-12);
-}
-.browse-card {
-  display: grid;
-  align-content: space-between;
-  min-height: 14rem;
-  padding: 1.5rem;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  text-decoration: none;
-  color: var(--ink);
-  transition: background 0.25s var(--ease), color 0.25s var(--ease);
-}
-.browse-card .num {
-  font-family: var(--serif);
-  font-size: 0.95rem;
-  letter-spacing: 0.15em;
-  color: var(--muted);
-}
-.browse-card strong {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.95;
-}
-.browse-card span.tag {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-@media (hover: hover) {
-  .browse-card:hover { background: var(--ink); color: var(--paper); }
-  .browse-card:hover .num,
-  .browse-card:hover span.tag { color: var(--paper); }
-}
-.browse-card:focus-visible { background: var(--ink); color: var(--paper); }
-.browse-card:focus-visible .num,
-.browse-card:focus-visible span.tag { color: var(--paper); }
-
 /* ---------- Page heading (work / diary / contact) ---------- */
 .page-heading {
   display: grid;
@@ -457,13 +401,6 @@ main { display: block; }
 }
 /* Always show focus ring for keyboard users on touch devices */
 .catalog-card:focus-visible .catalog-overlay { opacity: 1; }
-.catalog-overlay-text {
-  color: #fff;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-}
 
 .catalog-meta {
   display: grid;
@@ -975,7 +912,6 @@ main { display: block; }
 @media (max-width: 980px) {
   .about-band,
   .contact { grid-template-columns: 1fr; gap: 2rem; }
-  .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-heading { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 1.25rem; }
   .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .diary-entry {
@@ -1044,9 +980,6 @@ main { display: block; }
   .site-nav a:last-child { border-bottom: 0; }
   .site-nav a::after { display: none; }
 
-  .browse-grid { grid-template-columns: 1fr; }
-  .browse-card { min-height: 9rem; }
-
   .catalog { grid-template-columns: minmax(0, 1fr); }
 
   .hero-caption {
@@ -1077,15 +1010,6 @@ main { display: block; }
   }
 
   .site-footer { font-size: 0.78rem; }
-}
-
-/* ---------- Browse band — two-card layout when diary is paused ---------- */
-.browse-grid.browse-grid-two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 880px;
-}
-@media (max-width: 720px) {
-  .browse-grid.browse-grid-two { grid-template-columns: 1fr; }
 }
 
 /* ---------- Acquire rows in dialog (replace shop-variant pricing) ---------- */
@@ -1167,13 +1091,6 @@ main { display: block; }
   font-size: clamp(3.5rem, 5.1vw, 4.8rem);
   letter-spacing: -0.045em;
   font-weight: 300;
-}
-.works-heading .lede {
-  max-width: 38ch;
-  margin-bottom: 0.22rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-  text-align: right;
 }
 .works-landing-links {
   display: flex;
@@ -1322,7 +1239,6 @@ main { display: block; }
   .works-landing { max-width: 684px; padding: 2rem 22px 2.5rem; }
   .works-heading { display: block; padding-bottom: 1.2rem; }
   .works-heading h1 { font-size: clamp(3.6rem, 9vw, 4.2rem); }
-  .works-heading .lede { margin-top: 0.8rem; text-align: left; }
   .works-landing-links { padding-block: 1.25rem 1.05rem; }
   .works-rail { flex-direction: column; gap: 1.35rem; }
   .works-tile { flex: 0 0 auto; padding-bottom: 1rem; }
