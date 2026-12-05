@@ -1111,6 +1111,7 @@ main { display: block; }
 }
 .works-all-link span { font-size: 1rem; }
 .works-rail {
+  --reveal-grow: 2.35;
   display: flex;
   align-items: stretch;
   gap: 12px;
@@ -1125,10 +1126,13 @@ main { display: block; }
   text-decoration: none;
   border-bottom: 1px solid var(--line);
   padding-bottom: 1rem;
-  transition: flex-grow 300ms var(--ease), color 200ms var(--ease);
+  transition: flex-grow 570ms cubic-bezier(.22, 1, .36, 1), color 200ms ease;
 }
-.works-tile.is-preview { --tile-grow: 2.35; color: var(--accent); }
+.works-tile.is-preview { --tile-grow: var(--reveal-grow); color: var(--accent); }
 .works-tile-image {
+  position: relative;
+  isolation: isolate;
+  flex: none;
   display: grid;
   place-items: center;
   width: 100%;
@@ -1137,12 +1141,38 @@ main { display: block; }
   background: #f6f5f3;
 }
 .works-tile-image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  pointer-events: none;
 }
-.works-tile.is-preview .works-tile-image img { object-fit: contain; }
+/* MA-018 C — hold each image on a stable canvas and reveal it through the moving panel. */
+@media (min-width: 901px) {
+  .works-rail[style*="--expanded-width"] .works-tile-image img {
+    width: var(--expanded-width);
+    max-width: none;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .works-tile .works-tile-title {
+    flex: none;
+    height: calc(110px - 1.206rem - 0.85rem);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .works-tile .works-tile-art-title {
+    flex: none;
+    height: 1.8em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .works-tile.is-empty .works-tile-image { background: #f8f7f5; }
 .works-empty-title {
   align-self: end;
@@ -1231,8 +1261,7 @@ main { display: block; }
 
 @media (min-width: 901px) and (max-width: 1050px) {
   .works-landing { padding-inline: 30px; }
-  .works-rail { gap: 9px; }
-  .works-tile.is-preview { --tile-grow: 1.75; }
+  .works-rail { gap: 9px; --reveal-grow: 1.75; }
   .works-tile-title { font-size: 1.06rem; }
 }
 @media (max-width: 900px) {
@@ -1241,7 +1270,7 @@ main { display: block; }
   .works-heading h1 { font-size: clamp(3.6rem, 9vw, 4.2rem); }
   .works-landing-links { padding-block: 1.25rem 1.05rem; }
   .works-rail { flex-direction: column; gap: 1.35rem; }
-  .works-tile { flex: 0 0 auto; padding-bottom: 1rem; }
+  .works-tile { flex: 0 0 auto; padding-bottom: 1rem; transition: none; }
   .works-tile.is-preview { color: var(--ink); }
   .works-tile-image { height: clamp(290px, 85vw, 440px); }
   .works-tile-title { min-height: auto; font-size: 1.55rem; }
@@ -1282,4 +1311,8 @@ main { display: block; }
 }
 @media (max-width: 980px) {
   .dialog-stage img { max-height: 76vh; max-height: 76dvh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-tile { transition: none; }
 }
