@@ -21,3 +21,6 @@
 
 /script.js
   Cache-Control: no-store
+
+/artwork/*
+  Cache-Control: no-store
