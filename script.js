@@ -128,7 +128,8 @@ function showRoute({ preserveScroll = false } = {}) {
     $("[data-works-landing]").hidden = false;
     $("[data-works-gallery]").hidden = true;
     cancelPreviewTimer();
-    setPreview($(".works-tile[data-category-slug='paintings']"));
+    state.previewPointer = null;
+    setPreview(null);
     closeDialogUI();
     setNotice(route.notice || "");
     updateActivePrimaryLinks("work");
@@ -474,13 +475,22 @@ function setupWorksPreview() {
       state.previewTarget = null;
     }, 100);
   });
-  rail.addEventListener("pointerleave", cancelPreviewTimer);
+  const resetPreview = () => {
+    cancelPreviewTimer();
+    state.previewPointer = null;
+    setPreview(null);
+  };
+  rail.addEventListener("pointerleave", resetPreview);
+  rail.addEventListener("pointercancel", resetPreview);
   rail.addEventListener("focusin", (event) => {
     const tile = event.target.closest(".works-tile");
-    if (tile) { cancelPreviewTimer(); setPreview(tile); }
+    if (tile && tile.matches(":focus-visible")) { cancelPreviewTimer(); setPreview(tile); }
+  });
+  rail.addEventListener("focusout", (event) => {
+    if (!rail.contains(event.relatedTarget)) resetPreview();
   });
   rail.addEventListener("click", (event) => {
-    if (event.pointerType === "touch" || event.pointerType === "pen") cancelPreviewTimer();
+    if (event.pointerType === "touch" || event.pointerType === "pen") resetPreview();
   });
 }
 
