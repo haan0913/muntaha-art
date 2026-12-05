@@ -1343,3 +1343,28 @@ main { display: block; }
 .dialog-credit h3 { font: 700 0.72rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 .dialog-credit p { font-size: 0.85rem; line-height: 1.6; color: var(--ink-soft); }
 .dialog-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* MA-010 — comparison dialog fits the viewport; the image rail stays visible. */
+.dialog-thumbs.has-labeled-thumbs { justify-content: center; flex-wrap: wrap; flex-shrink: 0; }
+@media (min-width: 981px) {
+  .art-dialog:has(.has-labeled-thumbs) {
+    width: min(1500px, calc(100% - 1.5rem));
+    height: calc(100vh - 1.5rem);
+    height: calc(100dvh - 1.5rem);
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    overflow: hidden;
+  }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-close { position: absolute; top: 1rem; right: 1rem; margin: 0; }
+  .art-dialog:has(.has-labeled-thumbs) #dialog-content { flex: 1 1 auto; min-height: 0; }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-layout { height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-gallery { min-height: 0; min-width: 0; }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-stage { flex: 1 1 0; min-height: 0; min-width: 0; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); padding: clamp(0.75rem, 2vw, 1.5rem); }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-stage img { width: 100%; height: 100%; max-height: 100%; max-width: 100%; min-height: 0; object-fit: contain; background: transparent; }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-copy { min-height: 0; max-height: none; overflow-y: auto; padding-top: 3.75rem; }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-copy > * { flex-shrink: 0; }
+}
+@media (min-width: 981px) and (max-height: 600px) {
+  .dialog-thumbs.has-labeled-thumbs button img { height: 3rem; }
+  .art-dialog:has(.has-labeled-thumbs) .dialog-stage { padding: 0.65rem; }
+}
