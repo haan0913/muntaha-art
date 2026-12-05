@@ -1193,7 +1193,6 @@ main { display: block; }
   padding-bottom: 0.28rem;
 }
 .works-all-link span { font-size: 1rem; }
-.works-hint { color: var(--muted); font-size: 0.68rem; text-align: right; }
 .works-rail {
   display: flex;
   align-items: stretch;
@@ -1337,7 +1336,6 @@ main { display: block; }
 @media (max-width: 360px) {
   .works-landing { padding-inline: 16px; }
   .works-heading h1 { font-size: 3.45rem; }
-  .works-hint { font-size: 0.62rem; }
 }
 
 /* MA-009: labeled artwork/reference switcher; existing dialogs unchanged. */
