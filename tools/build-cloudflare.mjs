@@ -94,8 +94,19 @@ for (const entry of copyEntries) {
 const siteAssets = path.join(out, "assets", "site");
 await mkdir(siteAssets, { recursive: true });
 let index = await readFile(path.join(out, "index.html"), "utf8");
+let script = await readFile(path.join(out, "script.js"), "utf8");
+// Pair each release script with exact content bytes rather than mutable URLs.
+for (const file of ["site.json", "artworks.json", "journal.json"]) {
+  const bytes = await readFile(path.join(out, "content", file));
+  const digest = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+  const name = `${path.basename(file, ".json")}.${digest}.json`;
+  const marker = `loadJson("content/${file}")`;
+  if (!script.includes(marker)) throw new Error(`Missing content reference to ${file}`);
+  script = script.replace(marker, `loadJson("/assets/site/${name}")`);
+  await writeFile(path.join(siteAssets, name), bytes);
+}
 for (const file of ["styles.css", "script.js"]) {
-  const bytes = await readFile(path.join(out, file));
+  const bytes = file === "script.js" ? Buffer.from(script, "utf8") : await readFile(path.join(out, file));
   const digest = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
   const ext = path.extname(file);
   const name = `${path.basename(file, ext)}.${digest}${ext}`;

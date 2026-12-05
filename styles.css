@@ -655,8 +655,10 @@ main { display: block; }
 
 /* ---------- Modal (artwork detail) ---------- */
 .art-dialog {
-  width: min(1280px, calc(100% - 1.5rem));
+  width: fit-content;
+  max-width: min(94vw, 1440px);
   max-height: min(94vh, 1000px);
+  max-height: min(94dvh, 1000px);
   margin: auto;
   padding: 0;
   border: 0;
@@ -695,23 +697,29 @@ main { display: block; }
 
 .dialog-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  min-height: min(90vh, 880px);
+  width: max-content;
+  max-width: 100%;
+  grid-template-columns: minmax(0, max-content) minmax(min(20rem, 38vw), min(29rem, 38vw));
+  align-items: start;
 }
 .dialog-gallery {
   background: #fafafa;
   display: flex; flex-direction: column;
   border-right: 1px solid var(--line);
+  min-width: 0;
+  max-width: min(58vw, 880px);
 }
 .dialog-stage {
-  flex: 1;
+  flex: 0 1 auto;
   display: grid; place-items: center;
   padding: clamp(1.25rem, 3vw, 2.25rem);
-  min-height: 50vh;
+  min-width: 0;
+  min-height: 0;
 }
 .dialog-stage img {
   max-width: 100%;
-  max-height: 70vh;
+  max-height: min(56vh, 640px);
+  max-height: min(56dvh, 640px);
   width: auto; height: auto;
   object-fit: contain;
   background: #f0f0f0;
@@ -720,6 +728,9 @@ main { display: block; }
   display: flex; gap: 0.5rem;
   padding: 0 clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 2vw, 1.5rem);
   overflow-x: auto;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  max-width: 100%;
 }
 .dialog-thumbs button {
   flex: 0 0 auto;
@@ -735,7 +746,9 @@ main { display: block; }
 .dialog-copy {
   padding: clamp(1.5rem, 3vw, 2.5rem);
   overflow-y: auto;
-  max-height: min(94vh, 1000px);
+  max-height: min(88vh, 920px);
+  max-height: min(88dvh, 920px);
+  min-width: 0;
   display: flex; flex-direction: column; gap: 1.25rem;
 }
 .dialog-copy .eyebrow { color: var(--accent); }
@@ -971,8 +984,9 @@ main { display: block; }
   }
   .dialog-layout {
     grid-template-columns: 1fr;
+    width: min(100%, 44rem);
   }
-  .dialog-gallery { border-right: 0; border-bottom: 1px solid var(--line); }
+  .dialog-gallery { border-right: 0; border-bottom: 1px solid var(--line); max-width: 100%; }
   .dialog-copy {
     max-height: none;
     overflow-y: visible;
@@ -1045,8 +1059,8 @@ main { display: block; }
   .shop-variant { grid-template-columns: 1fr; gap: 0.4rem; padding-block: 1rem; }
   .shop-original { flex-direction: column; align-items: flex-start; }
 
-  .dialog-stage { padding: 1rem; min-height: 40vh; }
-  .dialog-stage img { max-height: 50vh; }
+  .dialog-stage { padding: 1rem; }
+  .dialog-stage img { max-height: min(46vh, 520px); max-height: min(46dvh, 520px); }
   .dialog-title-row { align-items: flex-start; }
   .dialog-share-btn {
     width: 2.65rem;
@@ -1343,3 +1357,9 @@ main { display: block; }
 .dialog-credit h3 { font: 700 0.72rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 .dialog-credit p { font-size: 0.85rem; line-height: 1.6; color: var(--ink-soft); }
 .dialog-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* MA-010 — artwork dialogs follow each work's intrinsic content within the viewport. */
+.dialog-thumbs.has-labeled-thumbs { justify-content: center; flex-wrap: wrap; flex-shrink: 0; }
+@media (min-width: 981px) {
+  .dialog-copy { overscroll-behavior: contain; }
+}

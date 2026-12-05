@@ -669,7 +669,8 @@ function openArtwork(id, options = {}) {
     .map(([label, value]) => `<div class="dialog-meta-row"><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`)
     .join("");
   const metadata = metaRows ? `<dl class="dialog-meta">${metaRows}</dl>` : "";
-  const statement = typeof art.thesis === "string" ? art.thesis.trim() : "";
+  const rawStatement = typeof art.thesis === "string" ? art.thesis.trim() : "";
+  const statement = /^(?:paste exact artist-approved|exact artist-approved short caption pending)/i.test(rawStatement) ? "" : rawStatement;
   const statementBlock = statement ? `<div class="dialog-thesis"><h3>Thesis</h3><p>${escapeHtml(statement)}</p></div>` : "";
   const projectBlock = art.projectContext ? `<div class="dialog-thesis"><h3>Project</h3><p>${escapeHtml(art.projectContext)}</p></div>` : "";
   const credit = art.illustrationCredit;
