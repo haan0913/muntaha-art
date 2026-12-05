@@ -46,19 +46,6 @@ const artworkAllowlist = [
   "ma008-naris-forms-md.jpg",
   "ma008-pomegranates.jpg",
   "ma008-pomegranates-md.jpg",
-  "ma005a-sculpture-01.jpg",
-  "ma005a-sculpture-01-md.jpg",
-  "ma005a-sculpture-02.jpg",
-  "ma005a-sculpture-02-md.jpg",
-  "ma005a-sculpture-03.jpg",
-  "ma005a-sculpture-03-md.jpg",
-  "ma005a-sculpture-04.jpg",
-  "ma005a-sculpture-05.jpg",
-  "ma005a-sculpture-06.jpg",
-  "ma005a-sculpture-06-md.jpg",
-  "ma005a-sculpture-07.jpg",
-  "ma005a-sculpture-07-md.jpg",
-  "ma005a-sculpture-08.jpg",
   "ma011-monochrome-still-life.jpg",
   "ma011-monochrome-still-life-md.jpg",
   "ma011-photography-1900.jpg",
@@ -77,6 +64,14 @@ const artworkAllowlist = [
   "ma011-photography-2425-md.jpg",
   "ma011-photography-1600.jpg",
   "ma011-photography-1600-md.jpg",
+  "ma020-sculpture-01-v1.png",
+  "ma020-sculpture-02-v1.jpg",
+  "ma020-sculpture-03-v1.jpg",
+  "ma020-sculpture-04-v1.jpg",
+  "ma020-sculpture-05-v1.jpg",
+  "ma020-sculpture-06-v1.jpg",
+  "ma020-sculpture-07-v1.jpg",
+  "ma020-sculpture-08-v1.jpg",
   "narrative-painting.jpg",
   "narrative-painting-md.jpg",
   "muntaha-portrait-gallery.jpg",
@@ -182,13 +177,17 @@ for (const art of artworks) {
   const imageAlt = art.alt || art.title || "Artwork";
   const description = [details, art.alt || art.collection || "Artwork", "By " + artist + "."].filter(Boolean).join(" — ");
   const asset = art.imageMd || art.image;
-  if (typeof asset !== "string" || !/^assets\/artwork\/[a-zA-Z0-9_-]+\.jpg$/.test(asset) || !artworkAllowlist.includes(path.basename(asset))) {
+  if (typeof asset !== "string" || !/^assets\/artwork\/[a-zA-Z0-9_-]+\.(?:jpg|png|webp)$/.test(asset) || !artworkAllowlist.includes(path.basename(asset))) {
     throw new Error("Invalid or unpublished preview image for " + art.id);
   }
   const bytes = await readFile(path.join(out, asset));
-  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error("Invalid JPEG for " + art.id);
+  const extension = path.extname(asset).toLowerCase();
+  const validImage = extension === ".jpg" ? bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8 : extension === ".png" ? bytes.length > 12 && bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) : bytes.length > 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP";
+  if (!validImage) throw new Error("Invalid share preview source for " + art.id);
   const digest = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
-  const previewName = art.id + "." + digest + ".jpg";
+  const previewExt = extension;
+  const previewMime = extension === ".jpg" ? "image/jpeg" : extension === ".png" ? "image/png" : "image/webp";
+  const previewName = art.id + "." + digest + previewExt;
   await writeFile(path.join(previewDir, previewName), bytes);
   const image = origin + "/assets/share/" + previewName;
   const shareUrl = origin + "/artwork/" + art.id;
@@ -208,7 +207,7 @@ for (const art of artworks) {
     '<meta property="og:url" content="' + esc(shareUrl) + '">',
     '<meta property="og:image" content="' + esc(image) + '">',
     '<meta property="og:image:secure_url" content="' + esc(image) + '">',
-    '<meta property="og:image:type" content="image/jpeg">',
+    '<meta property="og:image:type" content="' + previewMime + '">',
     '<meta property="og:image:alt" content="' + esc(imageAlt) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     '<meta name="twitter:title" content="' + esc(title) + '">',
