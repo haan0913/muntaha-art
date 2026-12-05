@@ -1331,3 +1331,15 @@ main { display: block; }
   .works-heading h1 { font-size: 3.45rem; }
   .works-hint { font-size: 0.62rem; }
 }
+
+/* MA-009: labeled artwork/reference switcher; existing dialogs unchanged. */
+.dialog-thumbs.has-labeled-thumbs { align-items: flex-start; gap: 0.75rem; }
+.dialog-thumbs.has-labeled-thumbs button { width: 7.25rem; height: auto; display: grid; gap: 0.35rem; padding: 0.35rem; text-align: left; }
+.dialog-thumbs.has-labeled-thumbs button img { height: 4.75rem; object-fit: contain; background: #fafafa; }
+.dialog-thumbs.has-labeled-thumbs button span { font: 600 0.72rem/1.35 var(--sans); color: var(--ink-soft); }
+.dialog-thumbs.has-labeled-thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+.series-nav button[aria-current="true"] { background: var(--ink); color: var(--paper); cursor: default; }
+.dialog-credit { border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 0.55rem; }
+.dialog-credit h3 { font: 700 0.72rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.dialog-credit p { font-size: 0.85rem; line-height: 1.6; color: var(--ink-soft); }
+.dialog-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
